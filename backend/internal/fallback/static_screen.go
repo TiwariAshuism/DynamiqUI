@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"sdui-bff/internal/models"
+	"sdui-bff/internal/unsplash"
 )
 
 // ─────────────────────────────────────────────
@@ -33,14 +34,14 @@ import (
 const FallbackTTL = 30 // seconds
 
 var staticTrendingItems = []models.ContentItem{
-	{ID: "fallback_001", Title: "Dune: Part Two", ThumbnailURL: "https://cdn.example.com/fallback/001.jpg", ContentType: "movie", Rating: "PG-13", MatchScore: 90},
-	{ID: "fallback_002", Title: "Severance", ThumbnailURL: "https://cdn.example.com/fallback/002.jpg", ContentType: "series", Rating: "TV-MA", MatchScore: 88},
-	{ID: "fallback_003", Title: "The Bear", ThumbnailURL: "https://cdn.example.com/fallback/003.jpg", ContentType: "series", Rating: "TV-MA", MatchScore: 87},
-	{ID: "fallback_004", Title: "Slow Horses", ThumbnailURL: "https://cdn.example.com/fallback/004.jpg", ContentType: "series", Rating: "TV-MA", MatchScore: 85},
-	{ID: "fallback_005", Title: "Andor", ThumbnailURL: "https://cdn.example.com/fallback/005.jpg", ContentType: "series", Rating: "TV-14", MatchScore: 84},
-	{ID: "fallback_006", Title: "The Penguin", ThumbnailURL: "https://cdn.example.com/fallback/006.jpg", ContentType: "series", Rating: "TV-MA", MatchScore: 83},
-	{ID: "fallback_007", Title: "Oppenheimer", ThumbnailURL: "https://cdn.example.com/fallback/007.jpg", ContentType: "movie", Rating: "R", MatchScore: 82},
-	{ID: "fallback_008", Title: "Shogun", ThumbnailURL: "https://cdn.example.com/fallback/008.jpg", ContentType: "series", Rating: "TV-MA", MatchScore: 81},
+	{ID: "fallback_001", Title: "Dune: Part Two", ThumbnailURL: unsplash.Poster(0), ContentType: "movie", Rating: "PG-13", MatchScore: 90},
+	{ID: "fallback_002", Title: "Severance", ThumbnailURL: unsplash.Poster(1), ContentType: "series", Rating: "TV-MA", MatchScore: 88},
+	{ID: "fallback_003", Title: "The Bear", ThumbnailURL: unsplash.Poster(2), ContentType: "series", Rating: "TV-MA", MatchScore: 87},
+	{ID: "fallback_004", Title: "Slow Horses", ThumbnailURL: unsplash.Poster(3), ContentType: "series", Rating: "TV-MA", MatchScore: 85},
+	{ID: "fallback_005", Title: "Andor", ThumbnailURL: unsplash.Poster(4), ContentType: "series", Rating: "TV-14", MatchScore: 84},
+	{ID: "fallback_006", Title: "The Penguin", ThumbnailURL: unsplash.Poster(5), ContentType: "series", Rating: "TV-MA", MatchScore: 83},
+	{ID: "fallback_007", Title: "Oppenheimer", ThumbnailURL: unsplash.Poster(6), ContentType: "movie", Rating: "R", MatchScore: 82},
+	{ID: "fallback_008", Title: "Shogun", ThumbnailURL: unsplash.Poster(7), ContentType: "series", Rating: "TV-MA", MatchScore: 81},
 }
 
 // BuildFallbackScreen returns a minimal but valid ScreenResponse
@@ -48,7 +49,7 @@ var staticTrendingItems = []models.ContentItem{
 func BuildFallbackScreen(userID, requestID string) models.ScreenResponse {
 	trendingCards := make([]models.UIComponent, len(staticTrendingItems))
 	for i, item := range staticTrendingItems {
-		payload, _ := json.Marshal(models.NavigatePayload{Route: "/detail/" + item.ID, Transition: "slide"})
+		payload, _ := json.Marshal(models.NavigatePayload{Route: "/detail/" + item.ID, Transition: models.NavTransitionNone})
 		trendingCards[i] = models.UIComponent{
 			Type:    "card",
 			ID:      "fallback_card_" + item.ID,
@@ -68,7 +69,7 @@ func BuildFallbackScreen(userID, requestID string) models.ScreenResponse {
 						"content_desc": item.Title,
 						"aspect_ratio": 0.666,
 						"placeholder":  "shimmer",
-						"fade_in":      true,
+						"fade_in":      false,
 					},
 				},
 				{

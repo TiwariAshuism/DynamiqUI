@@ -72,7 +72,7 @@
                   "type": "navigate",
                   "payload": {
                     "route": "/player/c1",
-                    "transition": "slide"
+                    "transition": "none"
                   }
                 },
                 "label": "WATCH NOW",
@@ -89,7 +89,7 @@
                   "type": "navigate",
                   "payload": {
                     "route": "/detail/c1",
-                    "transition": "slide"
+                    "transition": "none"
                   }
                 },
                 "variant": "icon_outline",
@@ -132,7 +132,7 @@
                     "content_desc": "Test Movie",
                     "aspect_ratio": 0.666,
                     "placeholder": "shimmer",
-                    "fade_in": true
+                    "fade_in": false
                   },
                   {
                     "type": "text",
@@ -146,7 +146,7 @@
                   "type": "navigate",
                   "payload": {
                     "route": "/detail/c1",
-                    "transition": "slide"
+                    "transition": "none"
                   }
                 },
                 "analytics": {

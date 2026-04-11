@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"sdui-bff/internal/models"
+	"sdui-bff/internal/unsplash"
 )
 
 // ─────────────────────────────────────────────
@@ -82,8 +83,7 @@ func buildDetailHeroCinema(c detailContent) models.UIComponent {
 			"backdrop_url":    c.BackdropURL,
 			"content_desc":    c.Title + " backdrop",
 			"height_dp":       280,
-			"gradient_type":   "bottom_scrim",
-			"enter_animation": "fade_in",
+			"gradient_type": "bottom_scrim",
 		},
 	}
 }
@@ -95,7 +95,10 @@ func buildDetailHeroCinema(c detailContent) models.UIComponent {
 func buildDetailMetadata(c detailContent) models.UIComponent {
 	genreChips := make([]models.UIComponent, len(c.Genres))
 	for i, g := range c.Genres {
-		payload, _ := json.Marshal(models.NavigatePayload{Route: fmt.Sprintf("cinema/search?q=%s", g)})
+		payload, _ := json.Marshal(models.NavigatePayload{
+			Route:      fmt.Sprintf("cinema/search?q=%s", g),
+			Transition: models.NavTransitionNone,
+		})
 		genreChips[i] = models.UIComponent{
 			Type:    "chip",
 			ID:      fmt.Sprintf("genre_%s_%d", c.ID, i),
@@ -115,8 +118,7 @@ func buildDetailMetadata(c detailContent) models.UIComponent {
 			"meta_line":       fmt.Sprintf("%d  •  %s  •  %dmin", c.Year, c.Rating, c.DurationMins),
 			"meta_style":      "caption",
 			"padding_h_dp":    24,
-			"padding_top_dp":  16,
-			"enter_animation": "fade_slide_up",
+			"padding_top_dp": 16,
 		},
 		Children: []models.UIComponent{
 			{
@@ -135,7 +137,7 @@ func buildDetailMetadata(c detailContent) models.UIComponent {
 // ─────────────────────────────────────────────
 
 func buildDetailActionRow(c detailContent, userID string) models.UIComponent {
-	playPayload, _ := json.Marshal(models.NavigatePayload{Route: "player/" + c.ID, Transition: "slide"})
+	playPayload, _ := json.Marshal(models.NavigatePayload{Route: "player/" + c.ID, Transition: models.NavTransitionNone})
 	downloadPayload, _ := json.Marshal(models.APICallPayload{
 		Method: "POST", URL: "/v1/downloads/" + c.ID,
 	})
@@ -155,8 +157,7 @@ func buildDetailActionRow(c detailContent, userID string) models.UIComponent {
 		Props: map[string]interface{}{
 			"padding_h_dp":    24,
 			"padding_v_dp":    16,
-			"gap_dp":          12,
-			"enter_animation": "fade_in",
+			"gap_dp": 12,
 		},
 		Children: []models.UIComponent{
 			// Primary: full-width red Play button
@@ -222,7 +223,8 @@ func buildDetailCast(c detailContent) models.UIComponent {
 	castChips := make([]models.UIComponent, len(c.Cast))
 	for i, name := range c.Cast {
 		payload, _ := json.Marshal(models.NavigatePayload{
-			Route: fmt.Sprintf("cinema/search?q=%s", name),
+			Route:      fmt.Sprintf("cinema/search?q=%s", name),
+			Transition: models.NavTransitionNone,
 		})
 		castChips[i] = models.UIComponent{
 			Type: "chip", ID: fmt.Sprintf("cast_%s_%d", c.ID, i), Version: 1,
@@ -251,13 +253,13 @@ func buildDetailCast(c detailContent) models.UIComponent {
 func buildDetailMoreLikeThis(c detailContent) models.UIComponent {
 	similar := []models.UIComponent{
 		cinemaPortraitCard("similar_1_"+c.ID, "NEBULA DREAMS", "Sci-Fi • 2024",
-			"https://lh3.googleusercontent.com/aida-public/AB6AXuAj62tHbcT2ygetLxFjuF94R2UCOzGUCctHsJF6F9MmyXYFQxcx6vIje07FfZnZJ4FymZDWtlRdSV0dDYvXcswoeW20M2jOoV1BH3n3gLKT99P9H7n4BDid4LbUrKYl6HEvOAnoHd1hKBAET5xgbXxOvX-45Qp73RouphS5FNQyQrIKj6MmIjALicOTCRb2643wJeAyUzXGUpGquNlZjyOhmusS8friZJxs3IJPkfcPMxgUZBn5qSna7hVDgs22GUpBcfSocQ1K_Q",
+			unsplash.Poster(40),
 			"/cinema/detail/nebula_dreams", 0),
 		cinemaPortraitCard("similar_2_"+c.ID, "LUNAR SHADOW", "Sci-Fi • 2024",
-			"https://lh3.googleusercontent.com/aida-public/AB6AXuCAzsDu1DxxR_nU3mB_EnGcMV0XzS2kTB3XWlkodnTOwtX1VQtK7C_O1aW3nVmsgpFE5njlUEGi7t-0OJ6fs5K1vIq5DhdmGRtN9KhutEXw3cWNcvJJCSxnCkpjxY1kM1ExKZZ7XIBWfF2ikiB3-dSJRAted9p7hba3geNZAQe9hVv0SjvMKhWkpx34wYe8i5dRD_AfABDGRCymGojTmsAaH44U-wqNzSpQONFWn0DqHPr9-NfP5S1JsxNoAuV12aY2O9F5Tty6Og",
+			unsplash.Poster(41),
 			"/cinema/detail/lunar_shadow", 1),
 		cinemaPortraitCard("similar_3_"+c.ID, "STATION ZERO", "Drama • 2024",
-			"https://lh3.googleusercontent.com/aida-public/AB6AXuC3nqkKTU86ULOAscQv29QJVYHR6dbo-GzuDq6WTmfU1bGT4xF63V8JjG5ixMUpBePTwahnl0Prbh8lDQ0Ey7eAO66-wDvtkFgrVyAqFcPP7tOSPFsqECD-zXEg20aqtOkA-o6dQeU-w2W6Hqo4OKkbSLgWiig2IdDMiNszUM3iPB_5v9JARJClleQyFCRZJbJeJmv3opOQIjfkGAEazGqtDCWfWhvgF360DWOXWcIoHFZ58REw4W0smD6XeXeYwnOfhR5LvyheDA",
+			unsplash.Poster(42),
 			"/cinema/detail/station_zero", 2),
 	}
 
@@ -268,7 +270,6 @@ func buildDetailMoreLikeThis(c detailContent) models.UIComponent {
 			Type: "horizontal_carousel", ID: "more_carousel_" + c.ID, Version: 1,
 			Props: map[string]interface{}{
 				"item_spacing_dp": 16, "content_padding_dp": 24,
-				"enter_animation": "stagger_slide_in",
 			},
 			Children: similar,
 		}},
@@ -295,7 +296,7 @@ func mockContentDetail(contentID string) detailContent {
 	return detailContent{
 		ID:          contentID,
 		Title:       titleFromID(contentID),
-		BackdropURL: "https://lh3.googleusercontent.com/aida-public/AB6AXuDor_Qh_VURUEigI91klj44mM8TtGQPAyiqs6CLMVAktnwJVDj3fSiJZREkBTiMJhDh0FKAQHuf2iWR0qzngq7OHuLpU-mS7Is6w4u_pt_yhp3gCPW5jsbYE00ubf_9lghC38IPFYuawCFeau2-nx8sJPWgoUa0pBFiCJBIqC9NG2CBx62kavxVxjXhf_8-_K_5EQOBPevU1fQ0WpEG6RruQ6jHxCzaDF9XcffKR1zdhUsvMSfS0hD5-Is6wBL3jYgaKGxDp_sjCA",
+		BackdropURL: unsplash.Backdrop(0),
 		Year:        2024,
 		Rating:      "TV-MA",
 		DurationMins: 118,

@@ -132,11 +132,14 @@ type UIAction struct {
 	Payload json.RawMessage `json:"payload"`
 }
 
+// NavTransitionNone disables animated screen transitions on clients that honor [NavigatePayload.Transition].
+const NavTransitionNone = "none"
+
 // NavigatePayload for type="navigate"
 type NavigatePayload struct {
-	Route  string            `json:"route"`
-	Params map[string]string `json:"params,omitempty"`
-	Transition string        `json:"transition,omitempty"` // slide|fade|none
+	Route      string            `json:"route"`
+	Params     map[string]string `json:"params,omitempty"`
+	Transition string            `json:"transition,omitempty"` // slide|fade|none
 }
 
 // APICallPayload for type="api_call"

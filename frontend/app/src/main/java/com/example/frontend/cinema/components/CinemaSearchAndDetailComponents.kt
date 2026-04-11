@@ -215,7 +215,7 @@ fun DetailHeroComponent(
     ) {
         coil.compose.AsyncImage(
             model = coil.request.ImageRequest.Builder(androidx.compose.ui.platform.LocalContext.current)
-                .data(imageUrl).crossfade(300).build(),
+                .data(imageUrl).crossfade(0).build(),
             contentDescription = p.str("content_desc"),
             contentScale = androidx.compose.ui.layout.ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),

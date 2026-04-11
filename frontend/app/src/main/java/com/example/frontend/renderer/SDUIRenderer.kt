@@ -199,7 +199,7 @@ fun TextComponent(component: UIComponent, actionHandler: ActionHandler) {
 @Composable
 fun ImageComponent(component: UIComponent) {
     val props = SDUIParser.decodeProps<ImageProps>(component.props)
-    if (props != null) {
+    if (props != null && props.url.isNotBlank()) {
         AsyncImage(
             model = ImageRequest.Builder(LocalContext.current)
                 .data(props.url)
@@ -217,7 +217,7 @@ fun ImageComponent(component: UIComponent) {
 @Composable
 fun BannerComponent(component: UIComponent, actionHandler: ActionHandler) {
     val props = SDUIParser.decodeProps<BannerProps>(component.props)
-    if (props != null) {
+    if (props != null && props.backgroundUrl.isNotBlank()) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()

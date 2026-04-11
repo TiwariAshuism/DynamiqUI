@@ -8,6 +8,7 @@ import (
 
 	"sdui-bff/internal/composer"
 	"sdui-bff/internal/models"
+	"sdui-bff/internal/unsplash"
 )
 
 // ─────────────────────────────────────────────
@@ -100,7 +101,7 @@ func TestComposeHomeScreen_ReturnsValidEnvelope(t *testing.T) {
 func TestComposeHomeScreen_HasHeroBannerAsFirstSection(t *testing.T) {
 	c := &mockContentService{
 		trending: []models.ContentItem{
-			{ID: "hero1", Title: "Hero Movie", BackdropURL: "https://cdn.example.com/hero.jpg", ContentType: "movie"},
+			{ID: "hero1", Title: "Hero Movie", BackdropURL: unsplash.Backdrop(0), ContentType: "movie"},
 		},
 	}
 	uc := newComposer(&mockUserService{}, c, &mockRecommendationService{})

@@ -206,7 +206,7 @@ func buildDescriptionSection(item models.ContentItem) models.UIComponent {
 
 func buildActionRow(item models.ContentItem, userID string) models.UIComponent {
 	playPayload, _ := json.Marshal(models.NavigatePayload{
-		Route: "/player/" + item.ID, Transition: "slide",
+		Route: "/player/" + item.ID, Transition: models.NavTransitionNone,
 	})
 	downloadPayload, _ := json.Marshal(models.APICallPayload{
 		Method: "POST",

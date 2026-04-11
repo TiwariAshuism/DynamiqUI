@@ -1,9 +1,5 @@
 package com.example.sdui.ui.screen
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -107,34 +103,25 @@ fun HomeScreen(
                     .fillMaxSize()
                     .padding(innerPadding),
             ) {
-                AnimatedContent(
-                    targetState = uiState,
-                    transitionSpec = { fadeIn() togetherWith fadeOut() },
-                    label = "screen_transition",
-                ) { state ->
-                    when (state) {
-                        is ScreenUiState.Loading -> LoadingScreen()
-                        is ScreenUiState.Error -> ErrorScreen(
-                            message = state.message,
-                            retryable = state.retryable,
-                            onRetry = viewModel::retry,
-                        )
+                when (val state = uiState) {
+                    is ScreenUiState.Loading -> LoadingScreen()
+                    is ScreenUiState.Error -> ErrorScreen(
+                        message = state.message,
+                        retryable = state.retryable,
+                        onRetry = viewModel::retry,
+                    )
 
-                        is ScreenUiState.Success -> {
-                            // Log screen view for analytics
-                            LaunchedEffect(state.screen.screenId) {
-                                viewModel.analyticsLogger.logScreenView(state.screen.screenId)
-                            }
-
-                            // Delegate entirely to the SDUI renderer
-                            SDUIRenderer(
-                                component = state.screen.screen,
-                                actionHandler = actionHandler,
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .statusBarsPadding(),
-                            )
+                    is ScreenUiState.Success -> {
+                        LaunchedEffect(state.screen.screenId) {
+                            viewModel.analyticsLogger.logScreenView(state.screen.screenId)
                         }
+                        SDUIRenderer(
+                            component = state.screen.screen,
+                            actionHandler = actionHandler,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .statusBarsPadding(),
+                        )
                     }
                 }
             }

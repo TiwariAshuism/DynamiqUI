@@ -252,7 +252,7 @@ func buildContinueWatchingSection(items []models.ContinueWatchingItem) models.UI
 	}
 
 	return sectionComponent("section_continue_watching", "Continue Watching", cards,
-		&models.UIAction{Type: "navigate", Payload: marshalPayload(models.NavigatePayload{Route: "/continue-watching"})},
+		&models.UIAction{Type: "navigate", Payload: marshalPayload(models.NavigatePayload{Route: "/continue-watching", Transition: models.NavTransitionNone})},
 		"horizontal_carousel",
 	)
 }
@@ -264,7 +264,7 @@ func buildTrendingSection(items []models.ContentItem) models.UIComponent {
 	}
 
 	return sectionComponent("section_trending", "Trending Now", cards,
-		&models.UIAction{Type: "navigate", Payload: marshalPayload(models.NavigatePayload{Route: "/trending"})},
+		&models.UIAction{Type: "navigate", Payload: marshalPayload(models.NavigatePayload{Route: "/trending", Transition: models.NavTransitionNone})},
 		"horizontal_carousel",
 	)
 }
@@ -342,7 +342,7 @@ func imageComponent(id, url, desc string, aspectRatio float64) models.UIComponen
 			"content_desc": desc,
 			"aspect_ratio": aspectRatio,
 			"placeholder":  "shimmer",
-			"fade_in":      true,
+			"fade_in":      false,
 		},
 	}
 }
@@ -438,7 +438,7 @@ func sectionComponent(id, title string, children []models.UIComponent, seeAll *m
 func navigateAction(route string) *models.UIAction {
 	return &models.UIAction{
 		Type:    "navigate",
-		Payload: marshalPayload(models.NavigatePayload{Route: route, Transition: "slide"}),
+		Payload: marshalPayload(models.NavigatePayload{Route: route, Transition: models.NavTransitionNone}),
 	}
 }
 

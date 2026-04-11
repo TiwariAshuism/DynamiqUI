@@ -169,7 +169,7 @@ func CinemaDesignSystem() models.DesignSystem {
 // CinemaNavbar builds navbar for home screen
 func CinemaNavbar(activeRoute string) *models.NavbarConfig {
 	makeAction := func(route string) *models.UIAction {
-		payload, _ := json.Marshal(models.NavigatePayload{Route: route})
+		payload, _ := json.Marshal(models.NavigatePayload{Route: route, Transition: models.NavTransitionNone})
 		return &models.UIAction{Type: "navigate", Payload: payload}
 	}
 
@@ -261,19 +261,19 @@ func CinemaLibraryNavbar() *models.NavbarConfig {
 		{ID: "nav_home", Label: "HOME", Route: "/home",
 			Icon: models.NavIcon{Type: "material", Value: "home"},
 			ActiveIcon: models.NavIcon{Type: "material", Value: "home"},
-			Action: &models.UIAction{Type: "navigate", Payload: marshalPayload(models.NavigatePayload{Route: "/home"})}},
+			Action: &models.UIAction{Type: "navigate", Payload: marshalPayload(models.NavigatePayload{Route: "/home", Transition: models.NavTransitionNone})}},
 		{ID: "nav_browse", Label: "BROWSE", Route: "/browse",
 			Icon: models.NavIcon{Type: "material", Value: "explore"},
 			ActiveIcon: models.NavIcon{Type: "material", Value: "explore"},
-			Action: &models.UIAction{Type: "navigate", Payload: marshalPayload(models.NavigatePayload{Route: "/browse"})}},
+			Action: &models.UIAction{Type: "navigate", Payload: marshalPayload(models.NavigatePayload{Route: "/browse", Transition: models.NavTransitionNone})}},
 		{ID: "nav_library", Label: "LIBRARY", Route: "/library",
 			Icon: models.NavIcon{Type: "material", Value: "video_library"},
 			ActiveIcon: models.NavIcon{Type: "material", Value: "video_library"},
-			Action: &models.UIAction{Type: "navigate", Payload: marshalPayload(models.NavigatePayload{Route: "/library"})}},
+			Action: &models.UIAction{Type: "navigate", Payload: marshalPayload(models.NavigatePayload{Route: "/library", Transition: models.NavTransitionNone})}},
 		{ID: "nav_profile", Label: "PROFILE", Route: "/profile",
 			Icon: models.NavIcon{Type: "material", Value: "person"},
 			ActiveIcon: models.NavIcon{Type: "material", Value: "person"},
-			Action: &models.UIAction{Type: "navigate", Payload: marshalPayload(models.NavigatePayload{Route: "/profile"})}},
+			Action: &models.UIAction{Type: "navigate", Payload: marshalPayload(models.NavigatePayload{Route: "/profile", Transition: models.NavTransitionNone})}},
 	}
 	return nav
 }

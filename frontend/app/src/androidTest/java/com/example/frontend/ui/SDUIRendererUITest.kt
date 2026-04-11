@@ -114,7 +114,7 @@ class SDUIRendererUITest {
         var actionFired = false
         val handler = capturingHandler { actionFired = true }
 
-        val payload = buildJsonObject { put("route", "/player/c1"); put("transition", "slide") }
+        val payload = buildJsonObject { put("route", "/player/c1"); put("transition", "none") }
         val component = UIComponent(
             type = ComponentType.BUTTON,
             id = "test_btn_action",

@@ -201,7 +201,7 @@ func buildProfileHeader(user *models.UserProfile) models.UIComponent {
 					"url":            user.AvatarURL,
 					"content_desc":   "Profile avatar",
 					"aspect_ratio":   1.0,
-					"fade_in":        true,
+					"fade_in":        false,
 				},
 				Style: &models.StyleProps{Width: "96dp", Height: "96dp"},
 			},

@@ -3,6 +3,7 @@ package com.example.sdui.models
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNames
 import kotlinx.serialization.json.JsonObject
 
 // ─────────────────────────────────────────────
@@ -68,17 +69,21 @@ data class TextProps(
 
 @Serializable
 data class ImageProps(
+    /** Also accepts `image_url` (common in cinema / ad-hoc payloads); primary JSON key is `url`. */
+    @JsonNames("image_url")
     val url: String,
     @SerialName("content_desc") val contentDesc: String = "",
     @SerialName("aspect_ratio") val aspectRatio: Float = 1.777f,
     val placeholder: String = "shimmer",
     @SerialName("blur_hash") val blurHash: String? = null,
-    @SerialName("fade_in") val fadeIn: Boolean = true,
+    @SerialName("fade_in") val fadeIn: Boolean = false,
 )
 
 @Serializable
 data class BannerProps(
-    @SerialName("background_url") val backgroundUrl: String,
+    @SerialName("background_url")
+    @JsonNames("image_url", "bg_url")
+    val backgroundUrl: String,
     @SerialName("content_desc") val contentDesc: String = "",
     @SerialName("gradient_type") val gradientType: String = "bottom_fade",
     val overlay: List<UIComponent> = emptyList(),
@@ -142,7 +147,7 @@ data class UIAction(
 data class NavigatePayload(
     val route: String,
     val params: Map<String, String> = emptyMap(),
-    val transition: String = "slide",
+    val transition: String = "none",
 )
 
 @Serializable

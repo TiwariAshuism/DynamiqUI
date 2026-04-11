@@ -16,7 +16,7 @@ func validTextComponent(id string) models.UIComponent {
 }
 
 func validButtonComponent(id string) models.UIComponent {
-	import_json, _ := json.Marshal(models.NavigatePayload{Route: "/home"})
+	import_json, _ := json.Marshal(models.NavigatePayload{Route: "/home", Transition: models.NavTransitionNone})
 	return models.UIComponent{
 		Type: "button", ID: id, Version: 1,
 		Props:  map[string]interface{}{"label": "Click me", "variant": "primary"},

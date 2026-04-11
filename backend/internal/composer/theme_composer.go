@@ -2,6 +2,7 @@ package composer
 
 import (
 	"sdui-bff/internal/models"
+	"sdui-bff/internal/unsplash"
 )
 
 // ─────────────────────────────────────────────
@@ -136,7 +137,7 @@ func (tc *ThemeComposer) BuildNavbar(req ThemeRequest) *models.NavbarConfig {
 				ID:      "topbar_logo",
 				Version: 1,
 				Props: map[string]interface{}{
-					"url":          "https://cdn.example.com/logo.svg",
+					"url":          unsplash.LogoRaster,
 					"content_desc": "StreamApp",
 					"aspect_ratio": 3.5,
 				},

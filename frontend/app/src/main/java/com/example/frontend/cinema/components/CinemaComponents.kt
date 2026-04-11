@@ -110,7 +110,7 @@ fun CinemaHeroComponent(
         AsyncImage(
             model = ImageRequest.Builder(LocalContext.current)
                 .data(backdropUrl)
-                .crossfade(300)
+                .crossfade(0)
                 .build(),
             contentDescription = p.str("content_desc"),
             contentScale = ContentScale.Crop,
@@ -344,7 +344,7 @@ fun PortraitCardComponent(
                 // Image with hover scale
                 AsyncImage(
                     model = ImageRequest.Builder(LocalContext.current)
-                        .data(imageUrl).crossfade(300).build(),
+                        .data(imageUrl).crossfade(0).build(),
                     contentDescription = p.str("content_desc"),
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
@@ -471,7 +471,7 @@ fun BentoWideTileComponent(
             .cinemaPressable(onClick = { component.action?.let { actionHandler.handle(it) } }),
     ) {
         AsyncImage(
-            model = ImageRequest.Builder(LocalContext.current).data(imageUrl).crossfade(300)
+            model = ImageRequest.Builder(LocalContext.current).data(imageUrl).crossfade(0)
                 .build(),
             contentDescription = p.str("content_desc"),
             contentScale = ContentScale.Crop,
@@ -614,7 +614,7 @@ fun LandscapeCardComponent(
                 .cinemaPressable(onClick = { component.action?.let { actionHandler.handle(it) } }),
         ) {
             AsyncImage(
-                model = ImageRequest.Builder(LocalContext.current).data(imageUrl).crossfade(300)
+                model = ImageRequest.Builder(LocalContext.current).data(imageUrl).crossfade(0)
                     .build(),
                 contentDescription = p.str("content_desc"),
                 contentScale = ContentScale.Crop,
@@ -684,7 +684,7 @@ fun DownloadItemComponent(
     ) {
         // Thumbnail: w-20 aspect-video rounded-lg
         AsyncImage(
-            model = ImageRequest.Builder(LocalContext.current).data(thumbnailUrl).crossfade(300)
+            model = ImageRequest.Builder(LocalContext.current).data(thumbnailUrl).crossfade(0)
                 .build(),
             contentDescription = title,
             contentScale = ContentScale.Crop,
@@ -811,7 +811,7 @@ fun HistoryCardComponent(
                     .clip(RoundedCornerShape(8.dp)),
             ) {
                 AsyncImage(
-                    model = ImageRequest.Builder(LocalContext.current).data(imageUrl).crossfade(300)
+                    model = ImageRequest.Builder(LocalContext.current).data(imageUrl).crossfade(0)
                         .build(),
                     contentDescription = title,
                     contentScale = ContentScale.Crop,

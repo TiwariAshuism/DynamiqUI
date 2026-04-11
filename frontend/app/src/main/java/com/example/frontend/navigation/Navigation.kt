@@ -179,6 +179,8 @@ fun SDUINavHost(
             route = Screen.CinemaHome.route,
             enterTransition = { com.example.sdui.cinema.animations.navEnterTransition() },
             exitTransition = { com.example.sdui.cinema.animations.navExitTransition() },
+            popEnterTransition = { com.example.sdui.cinema.animations.navPopEnterTransition() },
+            popExitTransition = { com.example.sdui.cinema.animations.navPopExitTransition() },
         ) {
             com.example.sdui.cinema.screens.CinemaHomeScreen(navController = navController)
         }
@@ -188,6 +190,8 @@ fun SDUINavHost(
             route = Screen.CinemaLibrary.route,
             enterTransition = { com.example.sdui.cinema.animations.navEnterTransition() },
             exitTransition = { com.example.sdui.cinema.animations.navExitTransition() },
+            popEnterTransition = { com.example.sdui.cinema.animations.navPopEnterTransition() },
+            popExitTransition = { com.example.sdui.cinema.animations.navPopExitTransition() },
         ) {
             com.example.sdui.cinema.screens.CinemaLibraryScreen(navController = navController)
         }
@@ -198,6 +202,8 @@ fun SDUINavHost(
             arguments = listOf(navArgument("q") { type = NavType.StringType; defaultValue = "" }),
             enterTransition = { com.example.sdui.cinema.animations.navEnterTransition() },
             exitTransition = { com.example.sdui.cinema.animations.navExitTransition() },
+            popEnterTransition = { com.example.sdui.cinema.animations.navPopEnterTransition() },
+            popExitTransition = { com.example.sdui.cinema.animations.navPopExitTransition() },
         ) { entry ->
             val query = entry.arguments?.getString("q") ?: ""
             com.example.sdui.cinema.screens.CinemaSearchScreen(
@@ -215,6 +221,8 @@ fun SDUINavHost(
             deepLinks = listOf(navDeepLink { uriPattern = Screen.CinemaDetail.deepLinkURI }),
             enterTransition = { com.example.sdui.cinema.animations.navEnterTransition() },
             exitTransition = { com.example.sdui.cinema.animations.navExitTransition() },
+            popEnterTransition = { com.example.sdui.cinema.animations.navPopEnterTransition() },
+            popExitTransition = { com.example.sdui.cinema.animations.navPopExitTransition() },
         ) { entry ->
             val contentId =
                 entry.arguments?.getString(Screen.CinemaDetail.ARG_CONTENT_ID) ?: return@composable

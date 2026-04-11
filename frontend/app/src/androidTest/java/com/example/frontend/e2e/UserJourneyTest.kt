@@ -306,11 +306,11 @@ class UserJourneyTest {
     ): ScreenResponse {
         val playPayload = buildJsonObject {
             put("route", "/player/content_001")
-            put("transition", "slide")
+            put("transition", "none")
         }
         val infoPayload = buildJsonObject {
             put("route", "/detail/content_001")
-            put("transition", "slide")
+            put("transition", "none")
         }
 
         val heroOverlay = listOf(

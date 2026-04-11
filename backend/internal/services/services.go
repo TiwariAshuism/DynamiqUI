@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"sdui-bff/internal/models"
+	"sdui-bff/internal/unsplash"
 )
 
 // ─────────────────────────────────────────────
@@ -23,7 +24,7 @@ func (s *userServiceImpl) GetProfile(_ context.Context, userID string) (*models.
 	return &models.UserProfile{
 		ID:           userID,
 		DisplayName:  "Ashu",
-		AvatarURL:    "https://cdn.example.com/avatars/" + userID + ".jpg",
+		AvatarURL:    unsplash.Avatar,
 		Subscription: models.TierPremium,
 		Preferences: models.UserPreferences{
 			Language: "en",
@@ -60,8 +61,8 @@ func (s *contentServiceImpl) GetTrending(_ context.Context, limit int) ([]models
 		items[i] = models.ContentItem{
 			ID:           fmt.Sprintf("content_%03d", i+1),
 			Title:        titles[i],
-			ThumbnailURL: fmt.Sprintf("https://cdn.example.com/thumbnails/%03d.jpg", i+1),
-			BackdropURL:  fmt.Sprintf("https://cdn.example.com/backdrops/%03d.jpg", i+1),
+			ThumbnailURL: unsplash.Poster(i),
+			BackdropURL:  unsplash.Backdrop(i),
 			Year:         2024,
 			Rating:       "TV-MA",
 			ContentType:  "series",
@@ -77,8 +78,8 @@ func (s *contentServiceImpl) GetContinueWatching(_ context.Context, _ string) ([
 			ContentItem: models.ContentItem{
 				ID:           "content_021",
 				Title:        "Severance",
-				ThumbnailURL: "https://cdn.example.com/thumbnails/021.jpg",
-				BackdropURL:  "https://cdn.example.com/backdrops/021.jpg",
+				ThumbnailURL: unsplash.Poster(20),
+				BackdropURL:  unsplash.Backdrop(20),
 				ContentType:  "series",
 				Rating:       "TV-MA",
 			},
@@ -91,8 +92,8 @@ func (s *contentServiceImpl) GetContinueWatching(_ context.Context, _ string) ([
 			ContentItem: models.ContentItem{
 				ID:           "content_055",
 				Title:        "Dune: Part Two",
-				ThumbnailURL: "https://cdn.example.com/thumbnails/055.jpg",
-				BackdropURL:  "https://cdn.example.com/backdrops/055.jpg",
+				ThumbnailURL: unsplash.Poster(55),
+				BackdropURL:  unsplash.Backdrop(55),
 				ContentType:  "movie",
 				Rating:       "PG-13",
 			},
@@ -163,8 +164,8 @@ func mockItems(prefix string, count int) []models.ContentItem {
 		items[i] = models.ContentItem{
 			ID:           fmt.Sprintf("%s_%03d", prefix, i+1),
 			Title:        fmt.Sprintf("Title %d", i+1),
-			ThumbnailURL: fmt.Sprintf("https://cdn.example.com/thumbnails/%s_%03d.jpg", prefix, i+1),
-			BackdropURL:  fmt.Sprintf("https://cdn.example.com/backdrops/%s_%03d.jpg", prefix, i+1),
+			ThumbnailURL: unsplash.Poster(i + len(prefix)),
+			BackdropURL:  unsplash.Backdrop(i + len(prefix)*7),
 			ContentType:  "series",
 			Rating:       "TV-MA",
 			MatchScore:   90 - i*5,

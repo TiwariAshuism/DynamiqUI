@@ -164,7 +164,7 @@ func (h *ListHandler) GetTrending(c *gin.Context) {
 }
 
 func contentCardFromItem(item models.ContentItem, section string, idx int) models.UIComponent {
-	payload, _ := json.Marshal(models.NavigatePayload{Route: "/detail/" + item.ID, Transition: "slide"})
+	payload, _ := json.Marshal(models.NavigatePayload{Route: "/detail/" + item.ID, Transition: models.NavTransitionNone})
 	return models.UIComponent{
 		Type:    "card",
 		ID:      section + "_card_" + item.ID,
@@ -179,7 +179,7 @@ func contentCardFromItem(item models.ContentItem, section string, idx int) model
 				Type: "image", ID: section + "_img_" + item.ID, Version: 1,
 				Props: map[string]interface{}{
 					"url": item.ThumbnailURL, "content_desc": item.Title,
-					"aspect_ratio": 0.666, "placeholder": "shimmer", "fade_in": true,
+					"aspect_ratio": 0.666, "placeholder": "shimmer", "fade_in": false,
 				},
 			},
 			{

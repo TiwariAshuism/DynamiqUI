@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"sdui-bff/internal/models"
+	"sdui-bff/internal/unsplash"
 )
 
 // ─────────────────────────────────────────────
@@ -76,8 +77,7 @@ func buildSearchInputBar(query string) models.UIComponent {
 			"placeholder_color": "#737373",
 			"radius_dp":        8,
 			"icon":             "search",
-			"clear_icon":       "close",
-			"enter_animation":  "fade_in",
+			"clear_icon": "close",
 			// The client sends navigate("cinema/search?q=<value>") on text change (debounced 300ms)
 			"on_change_action": map[string]interface{}{
 				"type":  "navigate",
@@ -93,9 +93,10 @@ func buildGenreChips(selectedGenre string) models.UIComponent {
 	chips := make([]models.UIComponent, len(genres))
 	for i, g := range genres {
 		isSelected := g == selectedGenre || (g == "All" && selectedGenre == "")
-		payload, _ := marshalPayload(models.NavigatePayload{
-			Route: fmt.Sprintf("cinema/search?q=%s", g),
-		}), ""
+		payload := marshalPayload(models.NavigatePayload{
+			Route:      fmt.Sprintf("cinema/search?q=%s", g),
+			Transition: models.NavTransitionNone,
+		})
 		chips[i] = models.UIComponent{
 			Type:    "chip",
 			ID:      "genre_chip_" + strings.ToLower(g),
@@ -114,8 +115,7 @@ func buildGenreChips(selectedGenre string) models.UIComponent {
 		Props: map[string]interface{}{
 			"item_spacing_dp":    8,
 			"content_padding_dp": 24,
-			"paginated":          false,
-			"enter_animation":    "stagger_fade_in",
+			"paginated": false,
 		},
 		Children: chips,
 	}
@@ -126,9 +126,10 @@ func buildTrendingSearches() models.UIComponent {
 	trending := []string{"Dune", "Severance", "The Bear", "Andor", "Oppenheimer", "Shogun", "Slow Horses"}
 	rows := make([]models.UIComponent, len(trending))
 	for i, term := range trending {
-		searchPayload, _ := marshalPayload(models.NavigatePayload{
-			Route: fmt.Sprintf("cinema/search?q=%s", term),
-		}), ""
+		searchPayload := marshalPayload(models.NavigatePayload{
+			Route:      fmt.Sprintf("cinema/search?q=%s", term),
+			Transition: models.NavTransitionNone,
+		})
 		rows[i] = models.UIComponent{
 			Type:    "search_suggestion_row",
 			ID:      fmt.Sprintf("trending_search_%d", i),
@@ -163,7 +164,10 @@ func buildSearchResults(query string) models.UIComponent {
 	mockResults := generateMockResults(query, 6)
 	cards := make([]models.UIComponent, len(mockResults))
 	for i, item := range mockResults {
-		navPayload, _ := marshalPayload(models.NavigatePayload{Route: "cinema/detail/" + item.ID}), ""
+		navPayload := marshalPayload(models.NavigatePayload{
+			Route:      "cinema/detail/" + item.ID,
+			Transition: models.NavTransitionNone,
+		})
 		cards[i] = models.UIComponent{
 			Type:    "portrait_card",
 			ID:      "search_result_" + item.ID,
@@ -201,7 +205,6 @@ func buildSearchResults(query string) models.UIComponent {
 			Props: map[string]interface{}{
 				"columns":         2,
 				"item_spacing_dp": 12,
-				"enter_animation": "stagger_fade_in",
 			},
 			Children: cards,
 		}},
@@ -219,7 +222,7 @@ func generateMockResults(query string, count int) []models.ContentItem {
 		items[i] = models.ContentItem{
 			ID:           fmt.Sprintf("search_%s_%d", strings.ToLower(query), i),
 			Title:        titles[i%len(titles)],
-			ThumbnailURL: fmt.Sprintf("https://cdn.example.com/thumbnails/search_%d.jpg", i+1),
+			ThumbnailURL: unsplash.Poster(i + 100),
 			ContentType:  "movie",
 			Year:         2024,
 		}

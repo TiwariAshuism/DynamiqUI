@@ -96,7 +96,7 @@ data class PaginationInfo(
 
 sealed class HomeEffect {
     // Navigation
-    data class Navigate(val route: String, val transition: String = "slide") : HomeEffect()
+    data class Navigate(val route: String, val transition: String = "none") : HomeEffect()
     data object NavigateBack : HomeEffect()
     data class OpenDeepLink(val uri: String, val fallbackUrl: String?) : HomeEffect()
 

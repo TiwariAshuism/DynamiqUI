@@ -1,6 +1,5 @@
 package com.example.sdui.cinema.animations
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.animateColorAsState
@@ -10,18 +9,12 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.input.pointer.pointerInput
@@ -78,14 +71,6 @@ object CinemaAnimationSpecs {
     const val STAGGER_DELAY_CAROUSEL = 80   // ms between each card entering
     const val STAGGER_DELAY_GRID = 100
 
-    // ── Screen transitions ───────────────────────────────────────────────
-    val screenEnterTransition: EnterTransition =
-        fadeIn(tween(MEDIUM3)) + slideInVertically(
-            initialOffsetY = { it / 12 },
-            animationSpec = tween(MEDIUM4, easing = EmphasizedDecelerate),
-        )
-    val screenExitTransition: ExitTransition =
-        fadeOut(tween(MEDIUM1))
 }
 
 // ─────────────────────────────────────────────
@@ -141,30 +126,12 @@ fun rememberCardHoverScale(
 
 @Composable
 fun StaggeredItem(
-    index: Int,
-    delayMs: Int = CinemaAnimationSpecs.STAGGER_DELAY_CAROUSEL,
+    @Suppress("UNUSED_PARAMETER") index: Int,
+    @Suppress("UNUSED_PARAMETER") delayMs: Int = CinemaAnimationSpecs.STAGGER_DELAY_CAROUSEL,
     content: @Composable () -> Unit,
 ) {
-    var visible by remember { mutableStateOf(false) }
-
-    LaunchedEffect(Unit) {
-        kotlinx.coroutines.delay(index.toLong() * delayMs)
-        visible = true
-    }
-
-    AnimatedVisibility(
-        visible = visible,
-        enter = fadeIn(tween(CinemaAnimationSpecs.MEDIUM2)) +
-                slideInHorizontally(
-                    initialOffsetX = { 40 },
-                    animationSpec = tween(
-                        CinemaAnimationSpecs.MEDIUM4,
-                        easing = CinemaAnimationSpecs.EmphasizedDecelerate
-                    ),
-                ),
-    ) {
-        content()
-    }
+    // Staggered fade/slide caused visible pop-in lag on lists; render immediately.
+    content()
 }
 
 // ─────────────────────────────────────────────
@@ -177,26 +144,7 @@ fun StaggeredItem(
 fun HeroContentAnimated(
     content: @Composable () -> Unit,
 ) {
-    var visible by remember { mutableStateOf(false) }
-
-    LaunchedEffect(Unit) {
-        kotlinx.coroutines.delay(100) // slight delay after screen appears
-        visible = true
-    }
-
-    AnimatedVisibility(
-        visible = visible,
-        enter = fadeIn(tween(CinemaAnimationSpecs.MEDIUM3)) +
-                slideInVertically(
-                    initialOffsetY = { 60 },
-                    animationSpec = tween(
-                        CinemaAnimationSpecs.LONG2,
-                        easing = CinemaAnimationSpecs.EmphasizedDecelerate,
-                    ),
-                ),
-    ) {
-        content()
-    }
+    content()
 }
 
 // ─────────────────────────────────────────────
@@ -285,8 +233,14 @@ fun Modifier.bentoPressable(onClick: () -> Unit): Modifier =
 // Applied to each screen when navigating
 // ─────────────────────────────────────────────
 
-fun navEnterTransition(): EnterTransition = CinemaAnimationSpecs.screenEnterTransition
-fun navExitTransition(): ExitTransition = CinemaAnimationSpecs.screenExitTransition
+/** Instant route changes — no slide/fade (avoids janky stacked transitions with SDUI). */
+fun navEnterTransition(): EnterTransition = EnterTransition.None
+
+fun navExitTransition(): ExitTransition = ExitTransition.None
+
+fun navPopEnterTransition(): EnterTransition = EnterTransition.None
+
+fun navPopExitTransition(): ExitTransition = ExitTransition.None
 
 // ─────────────────────────────────────────────
 // LOGO SCALE ANIMATION

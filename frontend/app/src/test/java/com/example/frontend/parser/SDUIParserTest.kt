@@ -127,7 +127,7 @@ class SDUIParserTest {
             "variant": "primary",
             "action": {
               "type": "navigate",
-              "payload": { "route": "/player/c1", "transition": "slide" }
+              "payload": { "route": "/player/c1", "transition": "none" }
             }
           }
         }
@@ -174,12 +174,12 @@ class SDUIParserTest {
     fun `decodeActionPayload - NavigatePayload decoded correctly`() {
         val payload = buildJsonObject {
             put("route", "/detail/content_001")
-            put("transition", "slide")
+            put("transition", "none")
         }
         val decoded = SDUIParser.decodeActionPayload<NavigatePayload>(payload)
         assertNotNull(decoded)
         assertEquals("/detail/content_001", decoded!!.route)
-        assertEquals("slide", decoded.transition)
+        assertEquals("none", decoded.transition)
         assertTrue(decoded.params.isEmpty())
     }
 
