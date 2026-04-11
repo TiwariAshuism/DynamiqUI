@@ -142,6 +142,14 @@ object AnalyticsModule {
         override fun logScreenView(screenId: String) {
             Log.d("Analytics", "screen_view: $screenId")
         }
+
+        override fun logExperimentExposure(experimentName: String, variant: String) {
+            Log.d("Analytics", "experiment_exposure: $experimentName=$variant")
+        }
+
+        override fun logConversion(experimentName: String, eventName: String) {
+            Log.d("Analytics", "conversion: $experimentName event=$eventName")
+        }
     }
 }
 

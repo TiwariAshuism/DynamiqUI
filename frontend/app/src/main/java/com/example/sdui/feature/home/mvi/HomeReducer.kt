@@ -10,7 +10,7 @@ object HomeReducer {
 
         is HomeIntent.LoadScreen,
         is HomeIntent.NavDestinationChanged,
-        -> state.copy(
+            -> state.copy(
             contentState = ContentState.Loading,
             isRefreshing = false,
             errorBanner = null,
@@ -51,8 +51,8 @@ object HomeReducer {
             } else {
                 state.copy(
                     paginationState = state.paginationState + (
-                        intent.listId to current.copy(isLoading = true)
-                    ),
+                            intent.listId to current.copy(isLoading = true)
+                            ),
                 )
             }
         }
@@ -71,7 +71,7 @@ object HomeReducer {
 
         is HomeIntent.ComponentActionTriggered,
         is HomeIntent.SectionSeeAllTapped,
-        -> state
+            -> state
     }
 
     private fun buildPaginationState(screen: ScreenResponse): Map<String, PaginationInfo> {

@@ -1,9 +1,9 @@
 package com.example.sdui.realtime
 
 import android.util.Log
-import com.example.sdui.models.UIComponent
 import com.example.sdui.feature.home.HomeViewModel
 import com.example.sdui.feature.home.mvi.HomeIntent
+import com.example.sdui.models.UIComponent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

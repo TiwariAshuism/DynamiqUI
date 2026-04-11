@@ -2,6 +2,10 @@ package com.example.frontend
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.example.sdui.feature.home.HomeViewModel
+import com.example.sdui.feature.home.domain.FetchScreenForNavTargetUseCase
+import com.example.sdui.feature.home.domain.LoadSduiScreenStaleWhileRevalidateUseCase
+import com.example.sdui.feature.home.domain.PaginateCarouselUseCase
+import com.example.sdui.feature.home.domain.SduiEngagementUseCase
 import com.example.sdui.feature.home.mvi.ContentState
 import com.example.sdui.models.ScreenMetadata
 import com.example.sdui.models.ScreenResponse
@@ -69,9 +73,14 @@ class HomeViewModelTest {
         mockSse = mockk(relaxed = true)
 
         coEvery { mockRepository.getHomeScreen() } returns Result.success(testScreenResponse())
+        val fetch = FetchScreenForNavTargetUseCase(mockRepository)
+        val swr = LoadSduiScreenStaleWhileRevalidateUseCase(fetch, mockDiskCache)
+        val paginate = PaginateCarouselUseCase(mockApiClient)
+        val engagement = SduiEngagementUseCase(mockApiClient, mockAnalytics)
         viewModel = HomeViewModel(
-            mockRepository,
-            mockDiskCache,
+            swr,
+            paginate,
+            engagement,
             mockApiClient,
             mockAnalytics,
             mockSse,

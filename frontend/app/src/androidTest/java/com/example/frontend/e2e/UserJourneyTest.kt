@@ -7,6 +7,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.navigation.compose.rememberNavController
+import com.example.frontend.ui.theme.SDUITheme
+import com.example.frontend.util.LocalUserContext
+import com.example.frontend.util.UserContext
 import com.example.sdui.feature.home.mvi.ContentState
 import com.example.sdui.feature.home.mvi.HomeIntent
 import com.example.sdui.feature.home.mvi.HomeReducer
@@ -22,9 +25,6 @@ import com.example.sdui.renderer.ActionHandler
 import com.example.sdui.renderer.AnalyticsLogger
 import com.example.sdui.renderer.SDUIApiClient
 import com.example.sdui.renderer.SDUIRenderer
-import com.example.frontend.ui.theme.SDUITheme
-import com.example.frontend.util.LocalUserContext
-import com.example.frontend.util.UserContext
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import org.junit.Assert.assertEquals

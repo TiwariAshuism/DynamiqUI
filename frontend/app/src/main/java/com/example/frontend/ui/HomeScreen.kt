@@ -18,6 +18,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
@@ -27,6 +29,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import com.example.sdui.feature.shell.CollectSduiShellEffects
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -94,8 +97,21 @@ fun HomeScreen(
 
     // Provide user context for visibility rules down the entire tree
     val userContext = viewModel.userContext
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    CollectSduiShellEffects(
+        effects = viewModel.effects,
+        navController = navController,
+        snackbarHostState = snackbarHostState,
+        analyticsLogger = viewModel.analyticsLogger,
+        onProcessIntent = viewModel::process,
+    )
+
     CompositionLocalProvider(LocalUserContext provides userContext) {
-        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            snackbarHost = { SnackbarHost(snackbarHostState) },
+        ) { innerPadding ->
             PullToRefreshBox(
                 isRefreshing = vmState.isRefreshing,
                 onRefresh = viewModel::loadHomeScreen,

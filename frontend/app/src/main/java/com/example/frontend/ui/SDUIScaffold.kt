@@ -1,11 +1,14 @@
 package com.example.sdui.ui.screen
 
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -14,7 +17,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.activity.ComponentActivity
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -23,8 +25,6 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.frontend.util.LocalUserContext
 import com.example.frontend.util.UserContext
-import com.example.sdui.feature.home.HomeViewModel
-import com.example.sdui.feature.home.mvi.ContentState
 import com.example.sdui.designsystem.ServerDrivenThemeProvider
 import com.example.sdui.designsystem.components.SDUIBottomNavBar
 import com.example.sdui.designsystem.components.SDUITopBar
@@ -33,6 +33,9 @@ import com.example.sdui.designsystem.models.DesignSystem
 import com.example.sdui.designsystem.models.NavIcon
 import com.example.sdui.designsystem.models.NavItem
 import com.example.sdui.designsystem.models.NavbarConfig
+import com.example.sdui.feature.home.HomeViewModel
+import com.example.sdui.feature.home.mvi.ContentState
+import com.example.sdui.feature.shell.CollectSduiShellEffects
 import com.example.sdui.models.NavigatePayload
 import com.example.sdui.models.UIAction
 import com.example.sdui.navigation.Screen
@@ -91,75 +94,90 @@ fun SDUIScaffold(
     }
 
     val userContext = viewModel.userContext
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    CollectSduiShellEffects(
+        effects = viewModel.effects,
+        navController = navController,
+        snackbarHostState = snackbarHostState,
+        analyticsLogger = viewModel.analyticsLogger,
+        onProcessIntent = viewModel::process,
+    )
+
     CompositionLocalProvider(LocalUserContext provides userContext) {
-        when (val cs = vmState.contentState) {
-            is ContentState.Loading -> {
-                // Use default dark theme while loading
-                DefaultLoadingTheme {
-                    LoadingScreen()
-                }
-            }
-
-            is ContentState.Error -> {
-                DefaultLoadingTheme {
-                    ErrorScreen(
-                        message = cs.message,
-                        retryable = cs.retryable,
-                        onRetry = viewModel::retry,
-                    )
-                }
-            }
-
-            is ContentState.Success -> {
-                val designSystem =
-                    cs.screen.designSystem ?: defaultDesignSystem(userContext)
-
-                val navbar = mergeNavbar(cs.screen.navbar)
-
-                LaunchedEffect(cs.screen.screenId) {
-                    viewModel.analyticsLogger.logScreenView(cs.screen.screenId)
+        Scaffold(
+            snackbarHost = { SnackbarHost(snackbarHostState) },
+            contentWindowInsets = WindowInsets(0.dp),
+        ) { _ ->
+            when (val cs = vmState.contentState) {
+                is ContentState.Loading -> {
+                    // Use default dark theme while loading
+                    DefaultLoadingTheme {
+                        LoadingScreen()
+                    }
                 }
 
-                ServerDrivenThemeProvider(
-                    designSystem = designSystem,
-                    navbar = navbar,
-                ) {
-                    PullToRefreshBox(
-                        isRefreshing = vmState.isRefreshing,
-                        onRefresh = viewModel::loadHomeScreen,
-                        modifier = Modifier.fillMaxSize(),
+                is ContentState.Error -> {
+                    DefaultLoadingTheme {
+                        ErrorScreen(
+                            message = cs.message,
+                            retryable = cs.retryable,
+                            onRetry = viewModel::retry,
+                        )
+                    }
+                }
+
+                is ContentState.Success -> {
+                    val designSystem =
+                        cs.screen.designSystem ?: defaultDesignSystem(userContext)
+
+                    val navbar = mergeNavbar(cs.screen.navbar)
+
+                    LaunchedEffect(cs.screen.screenId) {
+                        viewModel.analyticsLogger.logScreenView(cs.screen.screenId)
+                    }
+
+                    ServerDrivenThemeProvider(
+                        designSystem = designSystem,
+                        navbar = navbar,
                     ) {
-                        Scaffold(
-                            topBar = {
-                                if (navbar.topBar != null) {
-                                    SDUITopBar(
-                                        navController = navController,
-                                        actionHandler = actionHandler,
-                                    )
-                                }
-                            },
-                            bottomBar = {
-                                if (navbar.bottomNav != null) {
-                                    SDUIBottomNavBar(
-                                        navController = navController,
-                                        actionHandler = actionHandler,
-                                    )
-                                }
-                            },
-                            contentWindowInsets = WindowInsets(0.dp),
-                        ) { innerPadding ->
-                            SDUIRenderer(
-                                component = cs.screen.screen,
-                                actionHandler = actionHandler,
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(innerPadding)
-                                    .let {
-                                        if (navbar.topBar?.transparent == true)
-                                            it.statusBarsPadding()
-                                        else it
-                                    },
-                            )
+                        PullToRefreshBox(
+                            isRefreshing = vmState.isRefreshing,
+                            onRefresh = viewModel::loadHomeScreen,
+                            modifier = Modifier.fillMaxSize(),
+                        ) {
+                            Scaffold(
+                                topBar = {
+                                    if (navbar.topBar != null) {
+                                        SDUITopBar(
+                                            navController = navController,
+                                            actionHandler = actionHandler,
+                                        )
+                                    }
+                                },
+                                bottomBar = {
+                                    if (navbar.bottomNav != null) {
+                                        SDUIBottomNavBar(
+                                            navController = navController,
+                                            actionHandler = actionHandler,
+                                        )
+                                    }
+                                },
+                                contentWindowInsets = WindowInsets(0.dp),
+                            ) { innerPadding ->
+                                SDUIRenderer(
+                                    component = cs.screen.screen,
+                                    actionHandler = actionHandler,
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(innerPadding)
+                                        .let {
+                                            if (navbar.topBar?.transparent == true)
+                                                it.statusBarsPadding()
+                                            else it
+                                        },
+                                )
+                            }
                         }
                     }
                 }

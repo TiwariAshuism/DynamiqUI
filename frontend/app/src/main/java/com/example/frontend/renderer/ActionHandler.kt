@@ -10,7 +10,7 @@ import com.example.sdui.models.DeepLinkPayload
 import com.example.sdui.models.NavigatePayload
 import com.example.sdui.models.UIAction
 import com.example.sdui.navigation.RouteResolver
-import com.example.sdui.navigation.Screen
+import com.example.sdui.navigation.navigateWithSduiRules
 import com.example.sdui.parser.SDUIParser
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -100,37 +100,11 @@ class ActionHandler(
             "Navigating: server=$resolvedRoute graph=$graphRoute transition=${payload.transition}",
         )
 
-        // Execute on main thread — NavController is not thread-safe
-        scope.launch(Dispatchers.Main) {
-            try {
-                val controller = navController ?: run {
-                    Log.e(TAG, "navigate: NavController is null for route $graphRoute")
-                    return@launch
-                }
-                val isMainTab = graphRoute in MAIN_TAB_ROUTES
-                controller.navigate(graphRoute) {
-                    if (isMainTab) {
-                        popUpTo(controller.graph.startDestinationId) {
-                            saveState = true
-                        }
-                        launchSingleTop = true
-                        restoreState = true
-                    } else {
-                        launchSingleTop = true
-                    }
-                }
-            } catch (e: Exception) {
-                Log.e(TAG, "Navigation failed for route: $graphRoute", e)
-            }
+        val controller = navController ?: run {
+            Log.e(TAG, "navigate: NavController is null for route $graphRoute")
+            return
         }
-    }
-
-    private companion object {
-        val MAIN_TAB_ROUTES = setOf(
-            Screen.Home.route,
-            Screen.ContinueWatching.route,
-            Screen.Trending.route,
-        )
+        controller.navigateWithSduiRules(scope, graphRoute)
     }
 
     private fun handleApiCall(action: UIAction) {
@@ -232,4 +206,10 @@ interface AnalyticsLogger {
     fun logAction(action: UIAction)
     fun logImpression(componentId: String, componentName: String, contentId: String?)
     fun logScreenView(screenId: String)
+
+    /** Experiment exposure from shell [com.example.sdui.feature.home.mvi.HomeEffect]. */
+    fun logExperimentExposure(experimentName: String, variant: String) {}
+
+    /** Conversion events tied to experiments. */
+    fun logConversion(experimentName: String, eventName: String) {}
 }

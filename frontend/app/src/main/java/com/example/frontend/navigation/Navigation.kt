@@ -363,10 +363,7 @@ object RouteResolver {
                 Screen.CinemaCollection.createRoute(id)
             }
 
-            else -> {
-                android.util.Log.w("RouteResolver", "Unresolvable route: $serverRoute")
-                null
-            }
+            else -> null
         }
     }
 

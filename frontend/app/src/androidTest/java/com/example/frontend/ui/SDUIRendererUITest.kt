@@ -9,6 +9,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import com.example.frontend.util.LocalUserContext
+import com.example.frontend.util.UserContext
 import com.example.sdui.models.APICallPayload
 import com.example.sdui.models.ComponentType
 import com.example.sdui.models.UIAction
@@ -22,8 +24,6 @@ import com.example.sdui.renderer.ProgressBarComponent
 import com.example.sdui.renderer.SDUIApiClient
 import com.example.sdui.renderer.SDUIRenderer
 import com.example.sdui.renderer.TextComponent
-import com.example.frontend.util.LocalUserContext
-import com.example.frontend.util.UserContext
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import org.junit.Rule
