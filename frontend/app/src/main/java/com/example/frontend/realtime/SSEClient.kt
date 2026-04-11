@@ -2,8 +2,8 @@ package com.example.sdui.realtime
 
 import android.util.Log
 import com.example.sdui.models.UIComponent
-import com.example.sdui.mvi.HomeIntent
-import com.example.sdui.mvi.HomeViewModelMVI
+import com.example.sdui.feature.home.HomeViewModel
+import com.example.sdui.feature.home.mvi.HomeIntent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -258,12 +258,12 @@ sealed class RealtimeEvent {
  * Bridges the SSEClient with the MVI ViewModel.
  * Translates [RealtimeEvent]s into [HomeIntent]s.
  *
- * Usage in HomeViewModelMVI.init:
+ * Usage in [HomeViewModel].init:
  *   SSEBridge(sseClient, this).start(viewModelScope)
  */
 class SSEBridge(
     private val client: SSEClient,
-    private val viewModel: HomeViewModelMVI,
+    private val viewModel: HomeViewModel,
 ) {
     fun start(scope: CoroutineScope) {
         scope.launch {

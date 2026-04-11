@@ -1,12 +1,23 @@
-package com.example.sdui.mvi
+package com.example.sdui.feature.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.NavBackStackEntry
 import com.example.frontend.SDUIRepository
+import com.example.frontend.util.UserContext
+import com.example.sdui.feature.home.mvi.ContentState
+import com.example.sdui.feature.home.mvi.HomeEffect
+import com.example.sdui.feature.home.mvi.HomeIntent
+import com.example.sdui.feature.home.mvi.HomeReducer
+import com.example.sdui.feature.home.mvi.HomeState
+import com.example.sdui.feature.home.mvi.PaginationInfo
+import com.example.sdui.feature.home.mvi.SnackbarAction
 import com.example.sdui.models.APICallPayload
 import com.example.sdui.models.DeepLinkPayload
 import com.example.sdui.models.NavigatePayload
 import com.example.sdui.models.UIAction
+import com.example.sdui.models.UIComponent
+import com.example.sdui.navigation.Screen
 import com.example.sdui.offline.DiskScreenCache
 import com.example.sdui.parser.SDUIParser
 import com.example.sdui.realtime.SSEBridge
@@ -24,27 +35,35 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class HomeViewModelMVI @Inject constructor(
+class HomeViewModel @Inject constructor(
     private val repository: SDUIRepository,
     private val diskCache: DiskScreenCache,
-    private val apiClient: SDUIApiClient,
-    private val analyticsLogger: AnalyticsLogger,
+    val apiClient: SDUIApiClient,
+    val analyticsLogger: AnalyticsLogger,
     private val sseClient: SSEClient,
 ) : ViewModel() {
 
-    // ── State ────────────────────────────────────────────────────────────
     private val _state = MutableStateFlow(HomeState())
     val state: StateFlow<HomeState> = _state.asStateFlow()
 
-    // ── Effects — one-shot, consumed exactly once ─────────────────────────
-    // Channel with BUFFERED capacity: if UI isn't collecting, events queue
-    // rather than being dropped (critical for navigation — can't miss those)
     private val _effects = Channel<HomeEffect>(capacity = Channel.BUFFERED)
     val effects = _effects.receiveAsFlow()
 
+    val userContext: UserContext = UserContext(
+        platform = "android",
+        appVersion = "1.0.0",
+        userTier = "premium",
+        enabledFeatureFlags = setOf("downloads_row_enabled", "new_card_design_v2"),
+    )
+
+    private data class LoadTarget(
+        val routePattern: String,
+        val detailContentId: String?,
+    )
+
+    private var navTarget = LoadTarget(Screen.Home.route, null)
+
     init {
-        process(HomeIntent.LoadScreen)
-        // Connect SSE real-time updates and bridge to MVI intents
         SSEBridge(sseClient, this).start(viewModelScope)
         sseClient.connect()
     }
@@ -54,41 +73,42 @@ class HomeViewModelMVI @Inject constructor(
         sseClient.disconnect()
     }
 
-    // ─────────────────────────────────────────────
-    // SINGLE ENTRY POINT
-    // ─────────────────────────────────────────────
+    fun loadForNavBackStackEntry(entry: NavBackStackEntry?) {
+        val route = entry?.destination?.route ?: Screen.Home.route
+        val detailId = entry?.arguments?.getString(Screen.Detail.ARG_CONTENT_ID)
+        process(HomeIntent.NavDestinationChanged(route, detailId))
+    }
+
+    fun loadHomeScreen() = process(HomeIntent.RefreshScreen)
+
+    fun retry() = process(HomeIntent.RetryAfterError)
+
+    fun loadNextPage(listId: String) = process(HomeIntent.LoadNextPage(listId))
 
     fun process(intent: HomeIntent) {
-        // 1. Reduce synchronous state changes immediately
         _state.update { current -> HomeReducer.reduce(current, intent) }
-
-        // 2. Handle async side effects
         viewModelScope.launch {
             handleSideEffects(intent)
         }
     }
 
-    // ─────────────────────────────────────────────
-    // SIDE EFFECT HANDLER
-    // ─────────────────────────────────────────────
-
     private suspend fun handleSideEffects(intent: HomeIntent) {
         when (intent) {
 
-            is HomeIntent.LoadScreen -> loadWithSWR()
+            is HomeIntent.NavDestinationChanged -> {
+                navTarget = LoadTarget(intent.routePattern, intent.detailContentId)
+                loadWithSWR(forceRefresh = false)
+            }
+
+            is HomeIntent.LoadScreen -> loadWithSWR(forceRefresh = false)
 
             is HomeIntent.RefreshScreen -> loadWithSWR(forceRefresh = true)
 
-            is HomeIntent.RetryAfterError -> loadWithSWR()
+            is HomeIntent.RetryAfterError -> loadWithSWR(forceRefresh = false)
 
-            is HomeIntent.ComponentActionTriggered -> handleAction(
-                intent.action,
-                intent.componentId
-            )
+            is HomeIntent.ComponentActionTriggered -> handleAction(intent.action, intent.componentId)
 
-            is HomeIntent.SectionSeeAllTapped -> emit(
-                HomeEffect.Navigate(route = intent.route)
-            )
+            is HomeIntent.SectionSeeAllTapped -> emit(HomeEffect.Navigate(route = intent.route))
 
             is HomeIntent.LoadNextPage -> paginate(intent.listId)
 
@@ -101,22 +121,21 @@ class HomeViewModelMVI @Inject constructor(
                             body = kotlinx.serialization.json.buildJsonObject {
                                 put(
                                     "content_id",
-                                    kotlinx.serialization.json.JsonPrimitive(intent.contentId)
+                                    kotlinx.serialization.json.JsonPrimitive(intent.contentId),
                                 )
                             },
-                        )
+                        ),
                     )
                     emit(
                         HomeEffect.ShowSnackbar(
                             message = "Added to watchlist",
                             action = SnackbarAction(
                                 "Undo",
-                                HomeIntent.RemoveFromWatchlist(intent.contentId)
+                                HomeIntent.RemoveFromWatchlist(intent.contentId),
                             ),
-                        )
+                        ),
                     )
                 }.onFailure {
-                    // Rollback optimistic state update
                     _state.update { it.copy(watchlistIds = it.watchlistIds - intent.contentId) }
                     emit(HomeEffect.ShowToast("Failed to add to watchlist"))
                 }
@@ -127,8 +146,8 @@ class HomeViewModelMVI @Inject constructor(
                     apiClient.execute(
                         APICallPayload(
                             method = "DELETE",
-                            url = "/v1/watchlist/${intent.contentId}"
-                        )
+                            url = "/v1/watchlist/${intent.contentId}",
+                        ),
                     )
                 }.onFailure {
                     _state.update { it.copy(watchlistIds = it.watchlistIds + intent.contentId) }
@@ -143,40 +162,32 @@ class HomeViewModelMVI @Inject constructor(
                         payload = kotlinx.serialization.json.buildJsonObject {
                             put(
                                 "experiment",
-                                kotlinx.serialization.json.JsonPrimitive(intent.experimentName)
+                                kotlinx.serialization.json.JsonPrimitive(intent.experimentName),
                             )
                             put("variant", kotlinx.serialization.json.JsonPrimitive(intent.variant))
                         },
-                    )
+                    ),
                 )
             }
 
-            is HomeIntent.StaleScreenReceived,
-            is HomeIntent.FreshScreenReceived -> {
-                // State already updated by reducer.
-                // Emit accessibility focus refresh after fresh content arrives.
-                if (intent is HomeIntent.FreshScreenReceived) {
-                    emit(HomeEffect.RefreshAccessibilityFocus("home_screen"))
+            is HomeIntent.StaleScreenReceived -> Unit
 
-                    // Fire experiment exposure for the A/B variant baked into the response
-                    intent.screen.metadata.abExperiment?.let { variant ->
-                        process(HomeIntent.ExperimentExposed("hero_banner_experiment", variant))
-                    }
+            is HomeIntent.FreshScreenReceived -> {
+                emit(HomeEffect.RefreshAccessibilityFocus("home_screen"))
+                intent.screen.metadata.abExperiment?.let { variant ->
+                    process(HomeIntent.ExperimentExposed("hero_banner_experiment", variant))
                 }
             }
 
-            else -> { /* no async side effect needed */
-            }
+            else -> Unit
         }
     }
 
-    // ─────────────────────────────────────────────
-    // STALE-WHILE-REVALIDATE LOAD
-    // ─────────────────────────────────────────────
-
     private suspend fun loadWithSWR(forceRefresh: Boolean = false) {
-        // Step 1: Try disk cache first (instant, no network)
-        if (!forceRefresh) {
+        val isHomeTab = navTarget.detailContentId == null &&
+            navTarget.routePattern == Screen.Home.route
+
+        if (!forceRefresh && isHomeTab) {
             diskCache.get("home")?.let { cachedJson ->
                 SDUIParser.parseScreen(cachedJson).getOrNull()?.let { stale ->
                     process(HomeIntent.StaleScreenReceived(stale))
@@ -184,19 +195,20 @@ class HomeViewModelMVI @Inject constructor(
             }
         }
 
-        // Step 2: Always fetch fresh from network
-        repository.getHomeScreen()
+        fetchScreen()
             .onSuccess { fresh ->
-                // Persist to disk for next cold start
-                val json = kotlinx.serialization.json.Json.encodeToString(
-                    com.example.sdui.models.ScreenResponse.serializer(), fresh
-                )
-                diskCache.put(
-                    screenId = "home",
-                    json = json,
-                    schemaVersion = fresh.schemaVersion,
-                    cacheKey = fresh.metadata.cacheKey ?: "",
-                )
+                if (isHomeTab) {
+                    val json = kotlinx.serialization.json.Json.encodeToString(
+                        com.example.sdui.models.ScreenResponse.serializer(),
+                        fresh,
+                    )
+                    diskCache.put(
+                        screenId = "home",
+                        json = json,
+                        schemaVersion = fresh.schemaVersion,
+                        cacheKey = fresh.metadata.cacheKey ?: "",
+                    )
+                }
                 process(HomeIntent.FreshScreenReceived(fresh))
             }
             .onFailure { error ->
@@ -204,10 +216,7 @@ class HomeViewModelMVI @Inject constructor(
                 _state.update { current ->
                     current.copy(
                         contentState = if (currentScreen != null) {
-                            // We have stale content — show it with an error banner
-                            ContentState.Success(currentScreen).also {
-                                // Side-update error banner outside sealed class
-                            }
+                            ContentState.Success(currentScreen)
                         } else {
                             ContentState.Error(
                                 message = error.message ?: "Unable to load",
@@ -216,17 +225,27 @@ class HomeViewModelMVI @Inject constructor(
                         },
                         isRefreshing = false,
                         isStale = currentScreen != null,
-                        errorBanner = if (currentScreen != null) "Showing cached content" else null,
+                        errorBanner = if (currentScreen != null) {
+                            "Showing cached content"
+                        } else {
+                            null
+                        },
                     )
                 }
             }
     }
 
-    // ─────────────────────────────────────────────
-    // ACTION HANDLING
-    // ─────────────────────────────────────────────
+    private suspend fun fetchScreen(): Result<com.example.sdui.models.ScreenResponse> {
+        val t = navTarget
+        return when {
+            t.detailContentId != null -> repository.getDetailScreen(t.detailContentId)
+            t.routePattern == Screen.ContinueWatching.route -> repository.getLibraryScreen()
+            t.routePattern == Screen.Trending.route -> repository.getBrowseScreen()
+            else -> repository.getHomeScreen()
+        }
+    }
 
-    private suspend fun handleAction(action: UIAction, componentId: String) {
+    private suspend fun handleAction(action: UIAction, @Suppress("UNUSED_PARAMETER") componentId: String) {
         analyticsLogger.logAction(action)
 
         when (action.type) {
@@ -255,17 +274,13 @@ class HomeViewModelMVI @Inject constructor(
                     HomeEffect.ShareContent(
                         title = payloadMap?.get("title") ?: "",
                         url = payloadMap?.get("url") ?: "",
-                    )
+                    ),
                 )
             }
 
             "dismiss" -> emit(HomeEffect.NavigateBack)
         }
     }
-
-    // ─────────────────────────────────────────────
-    // PAGINATION
-    // ─────────────────────────────────────────────
 
     private suspend fun paginate(listId: String) {
         val info = _state.value.paginationState[listId] ?: return
@@ -278,12 +293,11 @@ class HomeViewModelMVI @Inject constructor(
                 appendPageItems(listId, result.body)
             }
         }.onFailure {
-            // Reset pagination loading state
             _state.update { current ->
                 current.copy(
                     paginationState = current.paginationState + (
-                            listId to info.copy(isLoading = false)
-                            ),
+                        listId to info.copy(isLoading = false)
+                    ),
                 )
             }
             emit(HomeEffect.ShowToast("Failed to load more"))
@@ -292,7 +306,7 @@ class HomeViewModelMVI @Inject constructor(
 
     private fun appendPageItems(listId: String, json: String) {
         data class PageResponse(
-            val items: List<com.example.sdui.models.UIComponent>,
+            val items: List<UIComponent>,
             @kotlinx.serialization.SerialName("next_page_url") val nextPageUrl: String?,
         )
 
@@ -304,13 +318,13 @@ class HomeViewModelMVI @Inject constructor(
             val screen = current.screen ?: return@update current
             val updatedScreen = appendToList(screen.screen, listId, page.items)
             val updatedPagination = current.paginationState + (
-                    listId to PaginationInfo(
-                        listId = listId,
-                        nextPageUrl = page.nextPageUrl,
-                        isLoading = false,
-                        hasMore = page.nextPageUrl != null,
-                    )
-                    )
+                listId to PaginationInfo(
+                    listId = listId,
+                    nextPageUrl = page.nextPageUrl,
+                    isLoading = false,
+                    hasMore = page.nextPageUrl != null,
+                )
+            )
             current.copy(
                 contentState = ContentState.Success(screen.copy(screen = updatedScreen)),
                 paginationState = updatedPagination,
@@ -319,19 +333,51 @@ class HomeViewModelMVI @Inject constructor(
     }
 
     private fun appendToList(
-        root: com.example.sdui.models.UIComponent,
+        root: UIComponent,
         targetId: String,
-        items: List<com.example.sdui.models.UIComponent>,
-    ): com.example.sdui.models.UIComponent {
+        items: List<UIComponent>,
+    ): UIComponent {
         if (root.id == targetId) return root.copy(children = root.children + items)
         return root.copy(children = root.children.map { appendToList(it, targetId, items) })
     }
 
-    // ─────────────────────────────────────────────
-    // HELPERS
-    // ─────────────────────────────────────────────
-
     private suspend fun emit(effect: HomeEffect) {
         _effects.send(effect)
+    }
+
+    fun addToWatchlist(action: UIAction) {
+        val contentId = SDUIParser.decodeActionPayload<Map<String, String>>(action.payload)
+            ?.get("content_id") ?: return
+        viewModelScope.launch {
+            apiClient.execute(
+                APICallPayload(
+                    method = "POST",
+                    url = "/v1/watchlist",
+                    body = kotlinx.serialization.json.buildJsonObject {
+                        put("content_id", kotlinx.serialization.json.JsonPrimitive(contentId))
+                    },
+                ),
+            )
+            analyticsLogger.logAction(action)
+        }
+    }
+
+    fun rateContent(action: UIAction) {
+        viewModelScope.launch {
+            val payload =
+                SDUIParser.decodeActionPayload<Map<String, String>>(action.payload) ?: return@launch
+            val contentId = payload["content_id"] ?: return@launch
+            val rating = payload["rating"] ?: return@launch
+            apiClient.execute(
+                APICallPayload(
+                    method = "POST",
+                    url = "/v1/ratings",
+                    body = kotlinx.serialization.json.buildJsonObject {
+                        put("content_id", kotlinx.serialization.json.JsonPrimitive(contentId))
+                        put("rating", kotlinx.serialization.json.JsonPrimitive(rating))
+                    },
+                ),
+            )
+        }
     }
 }

@@ -4,6 +4,7 @@ import androidx.benchmark.macro.BaselineProfileMode
 import androidx.benchmark.macro.CompilationMode
 import androidx.benchmark.macro.StartupMode
 import androidx.benchmark.macro.StartupTimingMetric
+import androidx.benchmark.macro.junit4.BaselineProfileRule
 import androidx.benchmark.macro.junit4.MacrobenchmarkRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
@@ -43,13 +44,16 @@ import org.junit.runner.RunWith
 class BaselineProfileGenerator {
 
     @get:Rule
+    val baselineProfileRule = BaselineProfileRule()
+
+    @get:Rule
     val rule = MacrobenchmarkRule()
 
     // ── Generate Baseline Profile ──────────────────────────────────────────
     // This test is used by the Baseline Profile plugin to record which
     // code is executed. Run it once to generate the profile file.
     @Test
-    fun generateBaselineProfile() = rule.collectBaselineProfile(
+    fun generateBaselineProfile() = baselineProfileRule.collect(
         packageName = "com.example.frontend",
         profileBlock = {
             // Cold start with no precompilation
@@ -165,7 +169,7 @@ class BaselineProfileGenerator {
 // HSPLcom/example/sdui/parser/SDUIParser;->parseScreen(Ljava/lang/String;)Lcom/example/sdui/parser/ParseResult;
 // HSPLcom/example/sdui/renderer/SDUIRenderer;->invoke(Landroidx/compose/runtime/Composer;I)V
 // HSPLcom/example/sdui/renderer/ComponentRegistry;->get(Ljava/lang/String;)Lkotlin/jvm/functions/Function2;
-// HSPLcom/example/sdui/mvi/HomeReducer;->reduce(Lcom/example/sdui/mvi/HomeState;Lcom/example/sdui/mvi/HomeIntent;)Lcom/example/sdui/mvi/HomeState;
+// HSPLcom/example/sdui/feature/home/mvi/HomeReducer;->reduce(Lcom/example/sdui/feature/home/mvi/HomeState;Lcom/example/sdui/feature/home/mvi/HomeIntent;)Lcom/example/sdui/feature/home/mvi/HomeState;
 // HSPLkotlinx/serialization/json/internal/StreamingJsonDecoder;->decodeSerializableValue(Lkotlinx/serialization/DeserializationStrategy;)Ljava/lang/Object;
 // HSPLandroidx/compose/foundation/lazy/LazyListKt;->LazyColumn(...)V
 //

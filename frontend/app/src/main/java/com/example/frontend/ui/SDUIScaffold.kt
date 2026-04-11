@@ -23,8 +23,8 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.frontend.util.LocalUserContext
 import com.example.frontend.util.UserContext
-import com.example.sdui.HomeViewModel
-import com.example.sdui.ScreenUiState
+import com.example.sdui.feature.home.HomeViewModel
+import com.example.sdui.feature.home.mvi.ContentState
 import com.example.sdui.designsystem.ServerDrivenThemeProvider
 import com.example.sdui.designsystem.components.SDUIBottomNavBar
 import com.example.sdui.designsystem.components.SDUITopBar
@@ -62,7 +62,7 @@ fun SDUIScaffold(
     val activity = LocalContext.current as ComponentActivity
     val viewModel: HomeViewModel = hiltViewModel(activity)
 
-    val uiState by viewModel.uiState.collectAsState()
+    val vmState by viewModel.state.collectAsState()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -92,32 +92,32 @@ fun SDUIScaffold(
 
     val userContext = viewModel.userContext
     CompositionLocalProvider(LocalUserContext provides userContext) {
-        when (val state = uiState) {
-            is ScreenUiState.Loading -> {
+        when (val cs = vmState.contentState) {
+            is ContentState.Loading -> {
                 // Use default dark theme while loading
                 DefaultLoadingTheme {
                     LoadingScreen()
                 }
             }
 
-            is ScreenUiState.Error -> {
+            is ContentState.Error -> {
                 DefaultLoadingTheme {
                     ErrorScreen(
-                        message = state.message,
-                        retryable = state.retryable,
+                        message = cs.message,
+                        retryable = cs.retryable,
                         onRetry = viewModel::retry,
                     )
                 }
             }
 
-            is ScreenUiState.Success -> {
+            is ContentState.Success -> {
                 val designSystem =
-                    state.screen.designSystem ?: defaultDesignSystem(userContext)
+                    cs.screen.designSystem ?: defaultDesignSystem(userContext)
 
-                val navbar = mergeNavbar(state.screen.navbar)
+                val navbar = mergeNavbar(cs.screen.navbar)
 
-                LaunchedEffect(state.screen.screenId) {
-                    viewModel.analyticsLogger.logScreenView(state.screen.screenId)
+                LaunchedEffect(cs.screen.screenId) {
+                    viewModel.analyticsLogger.logScreenView(cs.screen.screenId)
                 }
 
                 ServerDrivenThemeProvider(
@@ -125,7 +125,7 @@ fun SDUIScaffold(
                     navbar = navbar,
                 ) {
                     PullToRefreshBox(
-                        isRefreshing = false,
+                        isRefreshing = vmState.isRefreshing,
                         onRefresh = viewModel::loadHomeScreen,
                         modifier = Modifier.fillMaxSize(),
                     ) {
@@ -149,7 +149,7 @@ fun SDUIScaffold(
                             contentWindowInsets = WindowInsets(0.dp),
                         ) { innerPadding ->
                             SDUIRenderer(
-                                component = state.screen.screen,
+                                component = cs.screen.screen,
                                 actionHandler = actionHandler,
                                 modifier = Modifier
                                     .fillMaxSize()

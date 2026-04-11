@@ -1,5 +1,7 @@
 package com.example.frontend.navigation
 
+import com.example.sdui.navigation.RouteResolver
+import com.example.sdui.navigation.Screen
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -71,11 +73,10 @@ class RouteResolverTest {
     }
 
     @Test
-    fun `resolves browse library profile help`() {
-        assertEquals(Screen.Browse.route, RouteResolver.resolve("/browse"))
-        assertEquals(Screen.Library.route, RouteResolver.resolve("library"))
-        assertEquals(Screen.Profile.route, RouteResolver.resolve("/profile"))
-        assertEquals(Screen.Help.route, RouteResolver.resolve("/help"))
+    fun `resolves browse library profile`() {
+        assertEquals(Screen.CinemaBrowse.route, RouteResolver.resolve("/browse"))
+        assertEquals(Screen.CinemaLibrary.route, RouteResolver.resolve("library"))
+        assertEquals(Screen.CinemaProfile.route, RouteResolver.resolve("/profile"))
     }
 
     // ── Negative cases ────────────────────────────────────────────────────

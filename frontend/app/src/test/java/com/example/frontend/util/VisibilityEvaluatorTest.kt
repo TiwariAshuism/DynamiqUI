@@ -1,6 +1,6 @@
 package com.example.frontend.util
 
-import com.example.frontend.models.Visibility
+import com.example.sdui.models.Visibility
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

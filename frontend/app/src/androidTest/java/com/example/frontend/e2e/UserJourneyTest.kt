@@ -7,20 +7,21 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.navigation.compose.rememberNavController
-import com.example.frontend.models.APICallPayload
-import com.example.frontend.models.ScreenMetadata
-import com.example.frontend.models.ScreenResponse
-import com.example.frontend.models.UIAction
-import com.example.frontend.models.UIComponent
-import com.example.frontend.models.Visibility
-import com.example.frontend.mvi.ContentState
-import com.example.frontend.mvi.HomeIntent
-import com.example.frontend.mvi.HomeReducer
-import com.example.frontend.mvi.HomeState
-import com.example.frontend.renderer.ActionHandler
-import com.example.frontend.renderer.AnalyticsLogger
-import com.example.frontend.renderer.SDUIApiClient
-import com.example.frontend.renderer.SDUIRenderer
+import com.example.sdui.feature.home.mvi.ContentState
+import com.example.sdui.feature.home.mvi.HomeIntent
+import com.example.sdui.feature.home.mvi.HomeReducer
+import com.example.sdui.feature.home.mvi.HomeState
+import com.example.sdui.models.APICallPayload
+import com.example.sdui.models.ScreenMetadata
+import com.example.sdui.models.ScreenResponse
+import com.example.sdui.models.UIAction
+import com.example.sdui.models.UIComponent
+import com.example.sdui.models.Visibility
+import com.example.sdui.parser.SDUIParser
+import com.example.sdui.renderer.ActionHandler
+import com.example.sdui.renderer.AnalyticsLogger
+import com.example.sdui.renderer.SDUIApiClient
+import com.example.sdui.renderer.SDUIRenderer
 import com.example.frontend.ui.theme.SDUITheme
 import com.example.frontend.util.LocalUserContext
 import com.example.frontend.util.UserContext
@@ -428,21 +429,23 @@ class UserJourneyTest {
 
     private fun testActionHandler(
         navController: androidx.navigation.NavController? = null,
-    ): ActionHandler = object : ActionHandler(
-        navController = navController ?: androidx.navigation.NavController(
-            androidx.compose.ui.platform.LocalContext.current
-        ),
-        context = androidx.compose.ui.platform.LocalContext.current,
-        apiClient = mockApiClient(),
-        analyticsLogger = noOpAnalytics(),
-        scope = kotlinx.coroutines.MainScope(),
-    ) {}
+    ): ActionHandler {
+        val context =
+            androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext
+        return ActionHandler(
+            navController = navController,
+            context = context,
+            apiClient = mockApiClient(),
+            analyticsLogger = noOpAnalytics(),
+            scope = kotlinx.coroutines.MainScope(),
+        )
+    }
 
     private fun capturingActionHandler(onNavigate: (String) -> Unit): ActionHandler {
         val handler = testActionHandler()
         handler.register("navigate") { action ->
-            val payload = com.example.frontend.parser.SDUIParser
-                .decodeActionPayload<com.example.frontend.models.NavigatePayload>(action.payload)
+            val payload = SDUIParser
+                .decodeActionPayload<com.example.sdui.models.NavigatePayload>(action.payload)
             payload?.route?.let { onNavigate(it) }
         }
         return handler

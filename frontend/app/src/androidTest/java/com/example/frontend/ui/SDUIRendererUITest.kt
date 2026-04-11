@@ -9,16 +9,19 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import com.example.frontend.models.ComponentType
-import com.example.frontend.models.UIAction
-import com.example.frontend.models.UIComponent
-import com.example.frontend.models.Visibility
-import com.example.frontend.renderer.ActionHandler
-import com.example.frontend.renderer.ButtonComponent
-import com.example.frontend.renderer.ContainerComponent
-import com.example.frontend.renderer.ProgressBarComponent
-import com.example.frontend.renderer.SDUIRenderer
-import com.example.frontend.renderer.TextComponent
+import com.example.sdui.models.APICallPayload
+import com.example.sdui.models.ComponentType
+import com.example.sdui.models.UIAction
+import com.example.sdui.models.UIComponent
+import com.example.sdui.models.Visibility
+import com.example.sdui.renderer.ActionHandler
+import com.example.sdui.renderer.AnalyticsLogger
+import com.example.sdui.renderer.ButtonComponent
+import com.example.sdui.renderer.ContainerComponent
+import com.example.sdui.renderer.ProgressBarComponent
+import com.example.sdui.renderer.SDUIApiClient
+import com.example.sdui.renderer.SDUIRenderer
+import com.example.sdui.renderer.TextComponent
 import com.example.frontend.util.LocalUserContext
 import com.example.frontend.util.UserContext
 import kotlinx.serialization.json.buildJsonObject
@@ -317,13 +320,29 @@ class SDUIRendererUITest {
 
     // ── Helpers ──────────────────────────────────────────────────────────
 
-    private fun noOpHandler(): ActionHandler = object : ActionHandler(
-        navController = mockk(relaxed = true),
-        context = mockk(relaxed = true),
-        apiClient = mockk(relaxed = true),
-        analyticsLogger = mockk(relaxed = true),
+    private fun androidTestContext() =
+        androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext
+
+    private fun noOpHandler(): ActionHandler = ActionHandler(
+        navController = null,
+        context = androidTestContext(),
+        apiClient = object : SDUIApiClient {
+            override suspend fun execute(payload: APICallPayload) =
+                SDUIApiClient.APIResult(200, null)
+        },
+        analyticsLogger = object : AnalyticsLogger {
+            override fun logAction(action: UIAction) {}
+            override fun logImpression(
+                componentId: String,
+                componentName: String,
+                contentId: String?,
+            ) {
+            }
+
+            override fun logScreenView(screenId: String) {}
+        },
         scope = kotlinx.coroutines.MainScope(),
-    ) {}
+    )
 
     private fun capturingHandler(onAction: () -> Unit): ActionHandler {
         val handler = noOpHandler()
@@ -331,8 +350,3 @@ class SDUIRendererUITest {
         return handler
     }
 }
-
-// Convenience
-private fun mockk(relaxed: Boolean): Nothing = throw NotImplementedError(
-    "Replace with MockK: io.mockk:mockk in androidTestImplementation"
-)

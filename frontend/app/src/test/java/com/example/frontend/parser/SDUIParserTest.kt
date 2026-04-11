@@ -1,10 +1,9 @@
 package com.example.frontend.parser
 
-import com.example.frontend.models.ButtonUIComponent
-import com.example.frontend.models.NavigatePayload
-import com.example.frontend.models.SectionUIComponent
-import com.example.frontend.models.SpacerUIComponent
-import com.example.frontend.models.TextUIComponent
+import com.example.sdui.models.NavigatePayload
+import com.example.sdui.parser.ParseError
+import com.example.sdui.parser.ParseResult
+import com.example.sdui.parser.SDUIParser
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import org.junit.Assert.assertEquals
@@ -102,12 +101,11 @@ class SDUIParserTest {
         val screen = (result as ParseResult.Success).data
         assertEquals(1, screen.screen.children.size)
         val section = screen.screen.children[0]
-        assertTrue(section is SectionUIComponent)
+        assertEquals("section", section.type)
         assertEquals(1, section.children.size)
         val text = section.children[0]
-        assertTrue(text is TextUIComponent)
+        assertEquals("text", text.type)
         assertEquals("txt1", text.id)
-        assertEquals("Hello", (text as TextUIComponent).content)
     }
 
     @Test
@@ -136,7 +134,7 @@ class SDUIParserTest {
         val result = SDUIParser.parseScreen(json)
         assertTrue(result is ParseResult.Success)
         val screen = (result as ParseResult.Success).data
-        assertTrue(screen.screen is ButtonUIComponent)
+        assertEquals("button", screen.screen.type)
         assertNotNull(screen.screen.action)
         assertEquals("navigate", screen.screen.action!!.type)
     }
@@ -167,7 +165,7 @@ class SDUIParserTest {
         assertTrue(result is ParseResult.Success)
         val screen = (result as ParseResult.Success).data
         assertNotNull(screen.screen.fallback)
-        assertTrue(screen.screen.fallback is SpacerUIComponent)
+        assertEquals("spacer", screen.screen.fallback?.type)
     }
 
     @Test

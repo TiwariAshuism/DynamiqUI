@@ -40,8 +40,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.frontend.util.LocalUserContext
-import com.example.sdui.HomeViewModel
-import com.example.sdui.ScreenUiState
+import com.example.sdui.feature.home.HomeViewModel
+import com.example.sdui.feature.home.mvi.ContentState
 import com.example.sdui.renderer.ActionHandler
 import com.example.sdui.renderer.SDUIRenderer
 
@@ -49,7 +49,7 @@ import com.example.sdui.renderer.SDUIRenderer
  * HomeScreen is the top-level Composable for the SDUI home screen.
  *
  * Responsibilities:
- * 1. Observe [HomeViewModel] state (Loading / Success / Error)
+ * 1. Observe [HomeViewModel] MVI state ([ContentState])
  * 2. Provide [LocalUserContext] for visibility evaluation
  * 3. Wire up [ActionHandler] with NavController
  * 4. Delegate all rendering to [SDUIRenderer] — HomeScreen itself
@@ -62,7 +62,7 @@ fun HomeScreen(
 ) {
     val activity = LocalContext.current as ComponentActivity
     val viewModel: HomeViewModel = hiltViewModel(activity)
-    val uiState by viewModel.uiState.collectAsState()
+    val vmState by viewModel.state.collectAsState()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -97,26 +97,26 @@ fun HomeScreen(
     CompositionLocalProvider(LocalUserContext provides userContext) {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
             PullToRefreshBox(
-                isRefreshing = uiState is ScreenUiState.Loading,
+                isRefreshing = vmState.isRefreshing,
                 onRefresh = viewModel::loadHomeScreen,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
             ) {
-                when (val state = uiState) {
-                    is ScreenUiState.Loading -> LoadingScreen()
-                    is ScreenUiState.Error -> ErrorScreen(
-                        message = state.message,
-                        retryable = state.retryable,
+                when (val cs = vmState.contentState) {
+                    is ContentState.Loading -> LoadingScreen()
+                    is ContentState.Error -> ErrorScreen(
+                        message = cs.message,
+                        retryable = cs.retryable,
                         onRetry = viewModel::retry,
                     )
 
-                    is ScreenUiState.Success -> {
-                        LaunchedEffect(state.screen.screenId) {
-                            viewModel.analyticsLogger.logScreenView(state.screen.screenId)
+                    is ContentState.Success -> {
+                        LaunchedEffect(cs.screen.screenId) {
+                            viewModel.analyticsLogger.logScreenView(cs.screen.screenId)
                         }
                         SDUIRenderer(
-                            component = state.screen.screen,
+                            component = cs.screen.screen,
                             actionHandler = actionHandler,
                             modifier = Modifier
                                 .fillMaxSize()

@@ -1,8 +1,13 @@
 package com.example.frontend.mvi
 
-import com.example.frontend.models.ContainerUIComponent
-import com.example.frontend.models.ScreenMetadata
-import com.example.frontend.models.ScreenResponse
+import com.example.sdui.feature.home.mvi.ContentState
+import com.example.sdui.feature.home.mvi.HomeIntent
+import com.example.sdui.feature.home.mvi.HomeReducer
+import com.example.sdui.feature.home.mvi.HomeState
+import com.example.sdui.feature.home.mvi.PaginationInfo
+import com.example.sdui.models.ScreenMetadata
+import com.example.sdui.models.ScreenResponse
+import com.example.sdui.models.UIComponent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -33,7 +38,7 @@ class HomeReducerTest {
             generatedAt = "2024-01-01T00:00:00Z",
             abExperiment = abExperiment
         ),
-        screen = ContainerUIComponent(id = "root", version = 1),
+        screen = UIComponent(type = "container", id = "root", version = 1),
     )
 
     // ── LoadScreen ───────────────────────────────────────────────────────
