@@ -1,0 +1,268 @@
+{
+  "schema_version": "2.1.0",
+  "request_id": "req_1705312800000000000",
+  "screen_id": "home",
+  "ttl_seconds": 300,
+  "metadata": {
+    "user_id": "user_xyz",
+    "ab_experiment": "variant_b",
+    "generated_at": "2024-01-15T10:00:00Z",
+    "cache_key": "home:user_xyz:variant_b"
+  },
+  "screen": {
+    "type": "container",
+    "id": "home_screen",
+    "version": 1,
+    "props": { "scroll_direction": "vertical" },
+    "children": [
+
+      // ── Hero Banner ────────────────────────────────────────────────────────
+      {
+        "type": "banner",
+        "id": "hero_banner",
+        "version": 1,
+        "style": { "height": "400dp" },
+        "props": {
+          "background_url": "https://cdn.example.com/backdrops/001.jpg",
+          "content_desc": "Dune: Part Three backdrop",
+          "gradient_type": "bottom_fade",
+          "overlay": [
+            {
+              "type": "text", "id": "hero_title", "version": 1,
+              "props": { "content": "Dune: Part Three", "text_style": "heading1" }
+            },
+            {
+              "type": "text", "id": "hero_rating", "version": 1,
+              "props": { "content": "TV-MA • series", "text_style": "caption" }
+            },
+            {
+              "type": "text", "id": "match_score", "version": 1,
+              "props": { "content": "95% Match", "text_style": "label" }
+            },
+            {
+              "type": "button", "id": "hero_play_btn", "version": 1,
+              "props": { "label": "▶  Play", "variant": "primary" },
+              "action": {
+                "type": "navigate",
+                "payload": { "route": "/player/content_001", "transition": "slide" }
+              },
+              "analytics": {
+                "component_name": "hero_play_button",
+                "content_id": "content_001",
+                "section_index": 0
+              }
+            },
+            {
+              "type": "button", "id": "hero_info_btn", "version": 1,
+              "props": { "label": "ⓘ  More Info", "variant": "secondary" },
+              "action": {
+                "type": "navigate",
+                "payload": { "route": "/detail/content_001", "transition": "slide" }
+              }
+            }
+          ]
+        },
+        "analytics": {
+          "component_name": "hero_banner",
+          "content_id": "content_001",
+          "section_index": 0
+        }
+      },
+
+      // ── Continue Watching Section ──────────────────────────────────────────
+      {
+        "type": "section",
+        "id": "section_continue_watching",
+        "version": 1,
+        "props": {
+          "title": "Continue Watching",
+          "see_all_action": {
+            "type": "navigate",
+            "payload": { "route": "/continue-watching" }
+          }
+        },
+        "children": [
+          {
+            "type": "horizontal_carousel",
+            "id": "section_continue_watching_list",
+            "version": 1,
+            "props": {
+              "paginated": false,
+              "item_spacing_dp": 8,
+              "content_padding_dp": 16
+            },
+            "children": [
+              {
+                "type": "card",
+                "id": "cw_card_content_021",
+                "version": 1,
+                "props": { "content_type": "landscape", "elevation_dp": 4, "corner_radius_dp": 8 },
+                "action": {
+                  "type": "navigate",
+                  "payload": { "route": "/player/content_021?resume=true", "transition": "slide" }
+                },
+                "children": [
+                  {
+                    "type": "image", "id": "cw_img_content_021", "version": 1,
+                    "props": {
+                      "url": "https://cdn.example.com/backdrops/021.jpg",
+                      "content_desc": "Severance backdrop",
+                      "aspect_ratio": 1.777,
+                      "placeholder": "shimmer",
+                      "fade_in": true
+                    }
+                  },
+                  {
+                    "type": "text", "id": "cw_title_content_021", "version": 1,
+                    "props": { "content": "Severance", "text_style": "body" }
+                  },
+                  {
+                    "type": "progress_bar", "id": "cw_progress_content_021", "version": 1,
+                    "props": { "progress": 73, "max": 100 }
+                  },
+                  {
+                    "type": "text", "id": "cw_subtitle_content_021", "version": 1,
+                    "props": { "content": "S2E5: The Grim Barbarity...", "text_style": "caption" }
+                  }
+                ],
+                "fallback": {
+                  "type": "spacer", "id": "cw_card_content_021_fallback", "version": 1,
+                  "props": { "height_dp": 180 }
+                },
+                "analytics": {
+                  "component_name": "continue_watching_card",
+                  "content_id": "content_021",
+                  "section_index": 1,
+                  "item_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+
+      // ── Trending Now Section ───────────────────────────────────────────────
+      {
+        "type": "section",
+        "id": "section_trending",
+        "version": 1,
+        "props": {
+          "title": "Trending Now",
+          "see_all_action": {
+            "type": "navigate",
+            "payload": { "route": "/trending" }
+          }
+        },
+        "children": [
+          {
+            "type": "horizontal_carousel",
+            "id": "section_trending_list",
+            "version": 1,
+            "props": { "paginated": false, "item_spacing_dp": 8, "content_padding_dp": 16 },
+            "children": [
+              {
+                "type": "card",
+                "id": "trending_card_content_001",
+                "version": 1,
+                "props": { "content_type": "portrait", "corner_radius_dp": 8 },
+                "action": {
+                  "type": "navigate",
+                  "payload": { "route": "/detail/content_001", "transition": "slide" }
+                },
+                "children": [
+                  {
+                    "type": "image", "id": "trending_card_content_001_img", "version": 1,
+                    "props": {
+                      "url": "https://cdn.example.com/thumbnails/001.jpg",
+                      "content_desc": "Dune: Part Three thumbnail",
+                      "aspect_ratio": 0.666,
+                      "placeholder": "shimmer",
+                      "fade_in": true
+                    }
+                  },
+                  {
+                    "type": "text", "id": "trending_card_content_001_title", "version": 1,
+                    "props": { "content": "Dune: Part Three", "text_style": "caption" }
+                  }
+                ],
+                "analytics": {
+                  "component_name": "content_card",
+                  "content_id": "content_001",
+                  "section_index": 2,
+                  "item_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+
+      // ── Personalized Recommendation Row ───────────────────────────────────
+      {
+        "type": "section",
+        "id": "section_row_recs_scifi",
+        "version": 1,
+        "props": { "title": "Top Picks for You" },
+        "children": [
+          {
+            "type": "text", "id": "row_reason_row_recs_scifi", "version": 1,
+            "props": { "content": "Based on your love of sci-fi", "text_style": "caption" }
+          },
+          {
+            "type": "horizontal_carousel",
+            "id": "section_row_recs_scifi_list",
+            "version": 1,
+            "props": {
+              "paginated": true,
+              "page_size": 8,
+              "next_page_url": "/v1/recommendations/scifi?page=2&userId=user_xyz",
+              "item_spacing_dp": 8,
+              "content_padding_dp": 16
+            },
+            "children": []
+          }
+        ]
+      },
+
+      // ── Premium Upsell Banner (free users only) ───────────────────────────
+      {
+        "type": "container",
+        "id": "upsell_banner",
+        "version": 1,
+        "style": {
+          "background_color": "#1a1a2e",
+          "padding_top": 16,
+          "padding_bottom": 16,
+          "padding_start": 16,
+          "padding_end": 16,
+          "corner_radius": 12,
+          "margin_top": 24,
+          "margin_bottom": 16
+        },
+        "visibility": {
+          "user_tiers": ["free"],
+          "platforms": ["android", "ios"]
+        },
+        "children": [
+          {
+            "type": "text", "id": "upsell_title", "version": 1,
+            "props": { "content": "Unlock Premium", "text_style": "heading2" }
+          },
+          {
+            "type": "text", "id": "upsell_body", "version": 1,
+            "props": { "content": "Ad-free streaming, 4K Ultra HD, and more.", "text_style": "body" }
+          },
+          {
+            "type": "button", "id": "upsell_cta", "version": 1,
+            "props": { "label": "Upgrade Now", "variant": "primary" },
+            "action": {
+              "type": "navigate",
+              "payload": { "route": "/subscription/upgrade", "transition": "slide" }
+            }
+          }
+        ]
+      }
+
+    ]
+  }
+}

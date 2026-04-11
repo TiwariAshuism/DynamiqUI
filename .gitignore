@@ -1,0 +1,90 @@
+# DynamiqUI — Android (frontend) + Go (backend)
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+# --- Secrets & machine-local config ---
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+secrets.yaml
+secrets.yml
+local.properties
+
+# --- Go (backend) ---
+backend/bin/
+backend/dist/
+backend/vendor/
+*.exe
+*.test
+*.out
+debug
+__debug_bin
+coverage.out
+coverage.html
+*.coverprofile
+*.cov
+cpu.prof
+mem.prof
+profile.cov
+go.work
+go.work.sum
+
+# --- Gradle / Android (frontend) ---
+.gradle/
+**/build/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+.navigation/
+lint/
+outputs/
+reports/
+*.iml
+*.hprof
+*.ap_
+*.apk
+*.aab
+*.dex
+*.class
+output-metadata.json
+*.dm
+
+# Signing material (never commit private keys)
+*.jks
+*.keystore
+
+# --- IDE ---
+.idea/
+.idea_modules/
+*.ipr
+*.iws
+.fleet/
+
+# VS Code — remove this line if you want to commit shared workspace settings
+.vscode/
+
+# --- Logs & temp ---
+*.log
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+*~
+
+# --- Docker (local overrides) ---
+docker-compose.override.yml
+**/docker-compose.override.yml
+.env.docker
+
+# --- Misc ---
+*.orig
+*.bak

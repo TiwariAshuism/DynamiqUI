@@ -1,0 +1,231 @@
+{
+  "schema_version": "2.1.0",
+  "request_id": "req_ds_example",
+  "screen_id": "home",
+  "ttl_seconds": 300,
+  "metadata": {
+    "user_id": "user_premium_xyz",
+    "ab_experiment": "control",
+    "generated_at": "2024-01-15T10:00:00Z",
+    "cache_key": "home:user_premium_xyz:control:ds_2024_q4_v1"
+  },
+
+  "design_system": {
+    "version": "ds_2024_q4_v1",
+    "mode": "dark",
+    "colors": {
+      "primary": "#E50914",
+      "primary_variant": "#B81D24",
+      "on_primary": "#FFFFFF",
+      "secondary": "#FFFFFF",
+      "on_secondary": "#000000",
+      "background": "#141414",
+      "surface": "#1F1F1F",
+      "surface_alt": "#2D2D2D",
+      "on_background": "#E5E5E5",
+      "on_surface": "#E5E5E5",
+      "on_surface_muted": "#9A9A9A",
+      "error": "#CF6679",
+      "on_error": "#FFFFFF",
+      "success": "#46D369",
+      "warning": "#F5A623",
+      "match_score": "#46D369",
+      "progress": "#E50914",
+      "overlay": "rgba(0,0,0,0.85)",
+      "shimmer": "#2D2D2D",
+      "navbar_background": "#000000",
+      "navbar_active": "#FFFFFF",
+      "navbar_inactive": "#6B6B6B",
+      "navbar_badge": "#E50914"
+    },
+    "typography": {
+      "font_family_sans": "Netflix Sans, Roboto, sans-serif",
+      "font_family_serif": "Georgia, serif",
+      "font_family_mono": "Roboto Mono, monospace",
+      "styles": {
+        "heading1": { "font_size": 28, "font_weight": 700, "line_height": 34, "letter_spacing": -0.5 },
+        "heading2": { "font_size": 22, "font_weight": 600, "line_height": 28, "letter_spacing": -0.25 },
+        "heading3": { "font_size": 18, "font_weight": 600, "line_height": 24 },
+        "body":     { "font_size": 14, "font_weight": 400, "line_height": 20 },
+        "bodySmall":{ "font_size": 12, "font_weight": 400, "line_height": 16 },
+        "caption":  { "font_size": 12, "font_weight": 400, "line_height": 16, "letter_spacing": 0.2 },
+        "label":    { "font_size": 12, "font_weight": 600, "line_height": 16 },
+        "overline": { "font_size": 10, "font_weight": 500, "line_height": 14, "letter_spacing": 1.5, "all_caps": true },
+        "badge":    { "font_size": 10, "font_weight": 700, "line_height": 12 }
+      }
+    },
+    "spacing": {
+      "xs": 4, "sm": 8, "md": 16, "lg": 24, "xl": 32, "xxl": 48,
+      "card_padding_h": 8, "card_padding_v": 8,
+      "section_padding_h": 16, "section_header_v": 12, "item_gap": 8
+    },
+    "radius": {
+      "none": 0, "sm": 4, "md": 8, "lg": 12, "xl": 16, "full": 999,
+      "card": 8, "button": 4, "badge": 999, "avatar": 999, "chip": 999
+    },
+    "elevation": {
+      "flat": 0, "low": 2, "mid": 4, "high": 8, "modal": 16,
+      "card": 4, "navbar": 8, "top_bar": 0, "dialog": 16
+    },
+    "components": {
+      "button": {
+        "primary_background": "#E50914",
+        "primary_foreground": "#FFFFFF",
+        "secondary_background": "transparent",
+        "secondary_foreground": "#FFFFFF",
+        "secondary_border": "#FFFFFF",
+        "ghost_background": "transparent",
+        "ghost_foreground": "#FFFFFF",
+        "ghost_border": "transparent",
+        "text_foreground": "#FFFFFF",
+        "height": 48,
+        "padding_h": 24,
+        "font_style": "label",
+        "radius": 4,
+        "disabled_alpha": 0.38,
+        "ripple_color": "rgba(255,255,255,0.12)"
+      },
+      "card": {
+        "background": "#1F1F1F",
+        "radius": 8,
+        "elevation": 4,
+        "padding_h": 0,
+        "padding_v": 0,
+        "portrait_width": 120,
+        "landscape_width": 240
+      },
+      "badge": {
+        "background": "#E50914",
+        "foreground": "#FFFFFF",
+        "radius": 999,
+        "font_style": "badge"
+      },
+      "chip": {
+        "background": "transparent",
+        "foreground": "#9A9A9A",
+        "selected_background": "#FFFFFF",
+        "selected_foreground": "#000000",
+        "border": "#4A4A4A",
+        "radius": 999,
+        "padding_h": 12,
+        "font_style": "caption"
+      },
+      "divider": {
+        "color": "#2D2D2D",
+        "thickness": 0.5
+      }
+    }
+  },
+
+  "navbar": {
+    "bottom_nav": {
+      "show_labels": true,
+      "label_style": "badge",
+      "indicator_style": "pill",
+      "items": [
+        {
+          "id": "nav_home",
+          "label": "Home",
+          "route": "/home",
+          "icon": { "type": "material", "value": "home_outlined" },
+          "active_icon": { "type": "material", "value": "home" },
+          "action": { "type": "navigate", "payload": { "route": "/home" } },
+          "badge": { "text": "", "visible": false }
+        },
+        {
+          "id": "nav_search",
+          "label": "Search",
+          "route": "/search",
+          "icon": { "type": "material", "value": "search" },
+          "active_icon": { "type": "material", "value": "search" },
+          "action": { "type": "navigate", "payload": { "route": "/search" } }
+        },
+        {
+          "id": "nav_my_list",
+          "label": "My List",
+          "route": "/my-list",
+          "icon": { "type": "material", "value": "bookmark_outlined" },
+          "active_icon": { "type": "material", "value": "bookmark" },
+          "action": { "type": "navigate", "payload": { "route": "/my-list" } }
+        },
+        {
+          "id": "nav_downloads",
+          "label": "Downloads",
+          "route": "/downloads",
+          "icon": { "type": "material", "value": "download_outlined" },
+          "active_icon": { "type": "material", "value": "download" },
+          "action": { "type": "navigate", "payload": { "route": "/downloads" } }
+        },
+        {
+          "id": "nav_profile",
+          "label": "Profile",
+          "route": "/profile",
+          "icon": { "type": "material", "value": "person_outlined" },
+          "active_icon": { "type": "material", "value": "person" },
+          "action": { "type": "navigate", "payload": { "route": "/profile" } }
+        }
+      ]
+    },
+    "top_bar": {
+      "transparent": true,
+      "elevation": 0,
+      "title_component": {
+        "type": "image",
+        "id": "topbar_logo",
+        "version": 1,
+        "props": {
+          "url": "https://cdn.example.com/logo.svg",
+          "content_desc": "StreamApp",
+          "aspect_ratio": 3.5
+        }
+      },
+      "actions": [
+        {
+          "id": "topbar_cast",
+          "icon": { "type": "material", "value": "cast" },
+          "label": "Cast to device",
+          "action": { "type": "dismiss", "payload": null }
+        },
+        {
+          "id": "topbar_notifications",
+          "icon": { "type": "material", "value": "notifications_outlined" },
+          "label": "Notifications",
+          "action": { "type": "navigate", "payload": { "route": "/notifications" } },
+          "badge": { "text": "3", "visible": true }
+        }
+      ]
+    }
+  },
+
+  "screen": {
+    "type": "container",
+    "id": "home_screen",
+    "version": 1,
+    "props": { "scroll_direction": "vertical" },
+    "children": [
+      {
+        "type": "banner",
+        "id": "hero_banner",
+        "version": 1,
+        "style": { "height": "400dp" },
+        "props": {
+          "background_url": "https://cdn.example.com/backdrops/001.jpg",
+          "content_desc": "Dune: Part Three backdrop",
+          "gradient_type": "bottom_fade",
+          "overlay": [
+            { "type": "text", "id": "hero_title", "version": 1,
+              "props": { "content": "Dune: Part Three", "text_style": "heading1" } },
+            { "type": "text", "id": "match_score_badge", "version": 1,
+              "props": { "content": "95% Match", "text_style": "label", "color": "#46D369" } },
+            { "type": "button", "id": "hero_play_btn", "version": 1,
+              "props": { "label": "▶  Play", "variant": "primary" },
+              "action": { "type": "navigate", "payload": { "route": "/player/content_001" } } },
+            { "type": "button", "id": "hero_info_btn", "version": 1,
+              "props": { "label": "ⓘ  More Info", "variant": "secondary" },
+              "action": { "type": "navigate", "payload": { "route": "/detail/content_001" } } }
+          ]
+        }
+      }
+    ]
+  }
+}

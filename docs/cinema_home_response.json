@@ -1,0 +1,252 @@
+{
+  "schema_version": "2.1.0",
+  "request_id": "cinema_home_ref",
+  "screen_id": "cinema_home",
+  "ttl_seconds": 300,
+  "metadata": {
+    "user_id": "user_cinema_demo",
+    "generated_at": "2024-01-15T10:00:00Z"
+  },
+
+  "design_system": {
+    "version": "cinema_v1",
+    "mode": "dark",
+    "colors": {
+      "primary": "#ffb4aa",
+      "primary_variant": "#ff9f93",
+      "on_primary": "#690003",
+      "background": "#131313",
+      "surface": "#131313",
+      "surface_alt": "#1f1f1f",
+      "on_background": "#e2e2e2",
+      "on_surface": "#e2e2e2",
+      "on_surface_muted": "#e9bcb6",
+      "error": "#ffb4ab",
+      "on_error": "#690005",
+      "success": "#46D369",
+      "warning": "#F5A623",
+      "match_score": "#e50914",
+      "progress": "#e50914",
+      "overlay": "rgba(0,0,0,0.8)",
+      "shimmer": "#353535",
+      "navbar_background": "#0a0a0a",
+      "navbar_active": "#e50914",
+      "navbar_inactive": "#737373",
+      "navbar_badge": "#e50914"
+    },
+    "typography": {
+      "font_family_sans": "Be Vietnam Pro, sans-serif",
+      "font_family_serif": "Be Vietnam Pro",
+      "font_family_mono": "Inter",
+      "styles": {
+        "hero_title_line1": { "font_size": 52, "font_weight": 900, "line_height": 48, "letter_spacing": -2 },
+        "hero_title_line2": { "font_size": 60, "font_weight": 900, "line_height": 54, "letter_spacing": -2 },
+        "heading1": { "font_size": 34, "font_weight": 900, "line_height": 36, "letter_spacing": -1.5 },
+        "heading2": { "font_size": 22, "font_weight": 700, "line_height": 26, "letter_spacing": -0.5 },
+        "heading3": { "font_size": 18, "font_weight": 700, "line_height": 22 },
+        "body":     { "font_size": 14, "font_weight": 400, "line_height": 20 },
+        "caption":  { "font_size": 12, "font_weight": 400, "line_height": 16, "letter_spacing": 0.2 },
+        "label":    { "font_size": 11, "font_weight": 700, "line_height": 14, "letter_spacing": 1.2, "all_caps": true },
+        "badge":    { "font_size": 10, "font_weight": 700, "line_height": 12, "letter_spacing": 1.5, "all_caps": true },
+        "nav_label":{ "font_size": 10, "font_weight": 500, "line_height": 12, "letter_spacing": 1.5, "all_caps": true }
+      }
+    },
+    "spacing": { "xs": 4, "sm": 8, "md": 16, "lg": 24, "xl": 32, "xxl": 48,
+                 "card_padding_h": 12, "card_padding_v": 12,
+                 "section_padding_h": 24, "section_header_v": 24, "item_gap": 16 },
+    "radius": { "none": 0, "sm": 2, "md": 4, "lg": 8, "xl": 12, "full": 12,
+                "card": 8, "button": 12, "badge": 12, "avatar": 999, "chip": 8 },
+    "elevation": { "flat": 0, "low": 2, "mid": 4, "high": 8, "modal": 16,
+                   "card": 0, "navbar": 0, "top_bar": 0 },
+    "components": {
+      "button": {
+        "primary_background": "#e50914",
+        "primary_foreground": "#fff7f6",
+        "secondary_background": "rgba(53,53,53,0.6)",
+        "secondary_foreground": "#e2e2e2",
+        "secondary_border": "rgba(94,63,59,0.2)",
+        "ghost_background": "transparent",
+        "ghost_foreground": "#e2e2e2",
+        "text_foreground": "#ffb4aa",
+        "height": 56,
+        "padding_h": 24,
+        "font_style": "label",
+        "radius": 12,
+        "disabled_alpha": 0.38
+      },
+      "card": {
+        "background": "#1f1f1f",
+        "radius": 8,
+        "elevation": 0,
+        "padding_h": 0,
+        "padding_v": 0,
+        "portrait_width": 160,
+        "landscape_width": 256
+      },
+      "badge": {
+        "background": "rgba(229,9,20,0.2)",
+        "foreground": "#e50914",
+        "radius": 12,
+        "font_style": "badge"
+      },
+      "divider": { "color": "#1b1b1b", "thickness": 0 }
+    }
+  },
+
+  "navbar": {
+    "bottom_nav": {
+      "show_labels": true,
+      "label_style": "nav_label",
+      "indicator_style": "none",
+      "background": "rgba(10,10,10,0.8)",
+      "active_color": "#e50914",
+      "inactive_color": "#737373",
+      "items": [
+        { "id": "nav_home",      "label": "HOME",      "route": "/home",
+          "icon": { "type": "material", "value": "home" },
+          "active_icon": { "type": "material", "value": "home" },
+          "action": { "type": "navigate", "payload": { "route": "/home" } } },
+        { "id": "nav_new",       "label": "NEW",       "route": "/new",
+          "icon": { "type": "material", "value": "auto_awesome" },
+          "active_icon": { "type": "material", "value": "auto_awesome" },
+          "action": { "type": "navigate", "payload": { "route": "/new" } } },
+        { "id": "nav_search",    "label": "SEARCH",    "route": "/search",
+          "icon": { "type": "material", "value": "search" },
+          "active_icon": { "type": "material", "value": "search" },
+          "action": { "type": "navigate", "payload": { "route": "/search" } } },
+        { "id": "nav_downloads", "label": "DOWNLOADS", "route": "/downloads",
+          "icon": { "type": "material", "value": "download" },
+          "active_icon": { "type": "material", "value": "download" },
+          "action": { "type": "navigate", "payload": { "route": "/downloads" } } }
+      ]
+    },
+    "top_bar": {
+      "transparent": true,
+      "elevation": 0,
+      "background": "rgba(10,10,10,0.6)",
+      "title_component": {
+        "type": "cinema_logo", "id": "topbar_logo", "version": 1,
+        "props": { "text": "CINEMA", "icon": "movie", "color": "#e50914" }
+      },
+      "actions": [
+        { "id": "topbar_search",
+          "icon": { "type": "material", "value": "search" },
+          "label": "Search",
+          "action": { "type": "navigate", "payload": { "route": "/search" } } }
+      ]
+    }
+  },
+
+  "screen": {
+    "type": "container", "id": "cinema_home_screen", "version": 1,
+    "props": { "scroll_direction": "vertical" },
+    "children": [
+      {
+        "type": "cinema_hero",
+        "id": "hero_the_last_protocol",
+        "version": 1,
+        "props": {
+          "backdrop_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuDor_Qh_VURUEigI91klj44mM8TtGQPAyiqs6CLMVAktnwJVDj3fSiJZREkBTiMJhDh0FKAQHuf2iWR0qzngq7OHuLpU-mS7Is6w4u_pt_yhp3gCPW5jsbYE00ubf_9lghC38IPFYuawCFeau2-nx8sJPWgoUa0pBFiCJBIqC9NG2CBx62kavxVxjXhf_8-_K_5EQOBPevU1fQ0WpEG6RruQ6jHxCzaDF9XcffKR1zdhUsvMSfS0hD5-Is6wBL3jYgaKGxDp_sjCA",
+          "content_desc": "The Last Protocol backdrop",
+          "gradient_type": "bottom_scrim",
+          "badge_text": "TRENDING NOW",
+          "title_line1": "THE LAST", "title_line1_color": "#e2e2e2",
+          "title_line2": "PROTOCOL", "title_line2_color": "#e50914",
+          "description": "In a world where digital consciousness is the only currency, one survivor must breach the final firewall to save humanity's legacy.",
+          "primary_button_label": "WATCH NOW", "primary_button_icon": "play_arrow",
+          "secondary_button_icon": "add",
+          "enter_animation": "fade_slide_up"
+        },
+        "action": { "type": "navigate", "payload": { "route": "/player/the_last_protocol" } },
+        "children": [
+          { "type": "button", "id": "hero_play_btn", "version": 1,
+            "props": { "label": "WATCH NOW", "variant": "primary_hero", "icon": "play_arrow" },
+            "action": { "type": "navigate", "payload": { "route": "/player/the_last_protocol", "transition": "slide" } } },
+          { "type": "button", "id": "hero_add_btn", "version": 1,
+            "props": { "label": "", "variant": "ghost_circle", "icon": "add" },
+            "action": { "type": "api_call", "payload": { "method": "POST", "url": "/v1/watchlist" } } }
+        ],
+        "analytics": { "component_name": "cinema_hero", "content_id": "the_last_protocol", "section_index": 0 }
+      },
+
+      {
+        "type": "cinema_section", "id": "section_trending", "version": 1,
+        "props": { "title": "Trending Now", "see_all_label": "See All",
+                   "see_all_action": { "type": "navigate", "payload": { "route": "/trending" } },
+                   "enter_animation": "stagger_fade_in" },
+        "children": [{
+          "type": "horizontal_carousel", "id": "trending_carousel", "version": 1,
+          "props": { "item_spacing_dp": 16, "content_padding_dp": 24, "enter_animation": "stagger_slide_in" },
+          "children": [
+            { "type": "portrait_card", "id": "trending_lunar_shadow", "version": 1,
+              "props": { "image_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuCAzsDu1DxxR_nU3mB_EnGcMV0XzS2kTB3XWlkodnTOwtX1VQtK7C_O1aW3nVmsgpFE5njlUEGi7t-0OJ6fs5K1vIq5DhdmGRtN9KhutEXw3cWNcvJJCSxnCkpjxY1kM1ExKZZ7XIBWfF2ikiB3-dSJRAted9p7hba3geNZAQe9hVv0SjvMKhWkpx34wYe8i5dRD_AfABDGRCymGojTmsAaH44U-wqNzSpQONFWn0DqHPr9-NfP5S1JsxNoAuV12aY2O9F5Tty6Og",
+                        "title": "LUNAR SHADOW", "subtitle": "Sci-Fi • 2024", "width_dp": 160, "aspect_ratio": 0.666, "radius_dp": 8, "hover_animation": "scale_up" },
+              "action": { "type": "navigate", "payload": { "route": "/detail/lunar_shadow" } },
+              "analytics": { "component_name": "portrait_card", "content_id": "lunar_shadow", "section_index": 1, "item_index": 0 } },
+            { "type": "portrait_card", "id": "trending_nebula_dreams", "version": 1,
+              "props": { "image_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuAj62tHbcT2ygetLxFjuF94R2UCOzGUCctHsJF6F9MmyXYFQxcx6vIje07FfZnZJ4FymZDWtlRdSV0dDYvXcswoeW20M2jOoV1BH3n3gLKT99P9H7n4BDid4LbUrKYl6HEvOAnoHd1hKBAET5xgbXxOvX-45Qp73RouphS5FNQyQrIKj6MmIjALicOTCRb2643wJeAyUzXGUpGquNlZjyOhmusS8friZJxs3IJPkfcPMxgUZBn5qSna7hVDgs22GUpBcfSocQ1K_Q",
+                        "title": "NEBULA DREAMS", "subtitle": "Visual • 2024", "width_dp": 160, "aspect_ratio": 0.666, "radius_dp": 8, "hover_animation": "scale_up" },
+              "action": { "type": "navigate", "payload": { "route": "/detail/nebula_dreams" } },
+              "analytics": { "component_name": "portrait_card", "content_id": "nebula_dreams", "section_index": 1, "item_index": 1 } },
+            { "type": "portrait_card", "id": "trending_rainy_nights", "version": 1,
+              "props": { "image_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuDUllGbOKF7--RdHBUO02jqPYIuLdOxg7pc638K4LgeFLFzR5MFlubdK6MIKMP6m99bly8dHlySLzRjEofoVFWOqsbTwpOC0SRtV5geQrT7Oy1Hvm2JuxgJh4y3SjxIBtShlcZ8gqfAU0kXCNHa0QYBr7V8eAQRqhN4ZV8DNY7-DdIRyPfgMCmAV6-_TlVtVWjW86-VVU5OxUgWAD6WkOcM2KmzX5nkalybGnqZOZa8zLN2wG9dcUm8W8C_IV7astT_gW57_0fPyg",
+                        "title": "RAINY NIGHTS", "subtitle": "Drama • 2023", "width_dp": 160, "aspect_ratio": 0.666, "radius_dp": 8, "hover_animation": "scale_up" },
+              "action": { "type": "navigate", "payload": { "route": "/detail/rainy_nights" } },
+              "analytics": { "component_name": "portrait_card", "content_id": "rainy_nights", "section_index": 1, "item_index": 2 } }
+          ]
+        }]
+      },
+
+      {
+        "type": "bento_grid", "id": "section_curated", "version": 1,
+        "props": { "title": "Curated For You", "columns": 2, "gap_dp": 12 },
+        "children": [
+          { "type": "bento_wide_tile", "id": "bento_directors_cut", "version": 1,
+            "props": {
+              "image_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuCQKhob82Vvj4NViPpVx9xcYSQw6nPxeMlsVNpkkQgVmxT-de4XhXPOFim-fG6l3tEebDFeDXsi4XUioDvvz4qwQX9q_VpXjuSU-mGyQ9wX4i6lH5UA7X-gOnRCiexcQgmjlv4uYSukp7HJ5L9o_xgDgErtBBZlGH1p0aPfFKA2rz3v5_2gcOvU0uR2CUoUVm5rHekmetbv36bN_wQcGvN5dagr3eWr7V41d_rYVZg67o00_VqJScDnZW9rfwPeDZvKqUc0z3O5GQ",
+              "content_desc": "The Director's Cut",
+              "height_dp": 176, "span_full_width": true, "gradient_type": "left_fade",
+              "badge_text": "SPECIAL EDITION", "title": "THE DIRECTOR'S\nCUT"
+            },
+            "action": { "type": "navigate", "payload": { "route": "/collection/directors_cut" } }
+          },
+          { "type": "bento_icon_card", "id": "bento_awards", "version": 1,
+            "props": { "background": "#2a2a2a", "hover_bg": "#353535",
+                       "icon": "star", "icon_style": "filled", "icon_color": "#ffb4aa", "icon_bg": "#131313",
+                       "text": "Award Winning Originals", "text_style": "body", "height_dp": 176 },
+            "action": { "type": "navigate", "payload": { "route": "/awards" } }
+          },
+          { "type": "bento_icon_card", "id": "bento_top10", "version": 1,
+            "props": { "background": "#e50914",
+                       "icon": "auto_awesome", "icon_style": "filled", "icon_color": "#fff7f6",
+                       "icon_bg": "rgba(255,247,246,0.2)",
+                       "text": "TOP 10 TODAY", "text_color": "#fff7f6", "height_dp": 176, "press_scale": 0.98 },
+            "action": { "type": "navigate", "payload": { "route": "/top10" } }
+          }
+        ]
+      },
+
+      {
+        "type": "cinema_section", "id": "section_new_releases", "version": 1,
+        "props": { "title": "New Releases", "see_all_label": "Explore",
+                   "see_all_action": { "type": "navigate", "payload": { "route": "/new-releases" } } },
+        "children": [{
+          "type": "horizontal_carousel", "id": "new_releases_carousel", "version": 1,
+          "props": { "item_spacing_dp": 16, "content_padding_dp": 24 },
+          "children": [
+            { "type": "landscape_card", "id": "new_station_zero", "version": 1,
+              "props": { "image_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuC3nqkKTU86ULOAscQv29QJVYHR6dbo-GzuDq6WTmfU1bGT4xF63V8JjG5ixMUpBePTwahnl0Prbh8lDQ0Ey7eAO66-wDvtkFgrVyAqFcPP7tOSPFsqECD-zXEg20aqtOkA-o6dQeU-w2W6Hqo4OKkbSLgWiig2IdDMiNszUM3iPB_5v9JARJClleQyFCRZJbJeJmv3opOQIjfkGAEazGqtDCWfWhvgF360DWOXWcIoHFZ58REw4W0smD6XeXeYwnOfhR5LvyheDA",
+                        "title": "STATION ZERO", "width_dp": 256, "height_dp": 144, "radius_dp": 8 },
+              "action": { "type": "navigate", "payload": { "route": "/detail/station_zero" } },
+              "analytics": { "component_name": "landscape_card", "content_id": "station_zero", "section_index": 3, "item_index": 0 } },
+            { "type": "landscape_card", "id": "new_the_frontier", "version": 1,
+              "props": { "image_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuCMtGJPrkWyTWRXvP4Uc1MrwwcLZP14ZT4nQYrmQ22Ct2dMdUyYFKxgaax4J78d81wykpfYppRd9nTMFQX32ftp75A9j_NJudzbA0Vv4oenQc2dbBLMYNHW0xj3sXHLaR8gDTZzw3p1imeSfLQXN-gONWP0DSBey4K7bv5zH3uffS7Grc_CYNktAvO2M5DLupnG_to2YjZgiaAK3fdTXnCL8pZTGcKT2IdCrbl3X0kmfODAOmB_--NbH5UrRRwP6wanGmwiWHS03Q",
+                        "title": "THE FRONTIER", "width_dp": 256, "height_dp": 144, "radius_dp": 8 },
+              "action": { "type": "navigate", "payload": { "route": "/detail/the_frontier" } },
+              "analytics": { "component_name": "landscape_card", "content_id": "the_frontier", "section_index": 3, "item_index": 1 } }
+          ]
+        }]
+      }
+    ]
+  }
+}

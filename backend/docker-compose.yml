@@ -1,0 +1,115 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────
+# Full SDUI local development stack
+#
+# Services:
+#   bff       — Go BFF on :8080
+#   redis     — Screen cache on :6379
+#   otel      — OpenTelemetry collector on :4318
+#   jaeger    — Trace UI on :16686
+#   prometheus — Metrics scraping on :9090
+#   grafana   — Dashboards on :3000
+#
+# Usage:
+#   docker compose up -d
+#   curl -H "X-User-ID: user_123" http://localhost:8080/v1/screen/home | jq .
+#   open http://localhost:16686   # Jaeger traces
+#   open http://localhost:3000    # Grafana dashboards (admin/admin)
+# ─────────────────────────────────────────────
+
+services:
+
+  bff:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: ""
+      REDIS_DB: "0"
+      OTLP_ENDPOINT: http://otel-collector:4318
+      PORT: "8080"
+      GIN_MODE: debug
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+    networks: [sdui]
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 2s
+      retries: 5
+    volumes:
+      - redis_data:/data
+    networks: [sdui]
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./deploy/otel-config.yaml:/etc/otelcol/config.yaml:ro
+    ports:
+      - "4318:4318"   # OTLP/HTTP
+      - "4317:4317"   # OTLP/gRPC
+      - "8889:8889"   # Prometheus metrics exporter
+    networks: [sdui]
+
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "16686:16686"  # Jaeger UI
+      - "14268:14268"  # Jaeger collector
+    networks: [sdui]
+
+  prometheus:
+    image: prom/prometheus:latest
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=7d"
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    networks: [sdui]
+
+  grafana:
+    image: grafana/grafana:latest
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./deploy/grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./deploy/grafana/datasources:/etc/grafana/provisioning/datasources:ro
+    ports:
+      - "3000:3000"
+    depends_on: [prometheus]
+    networks: [sdui]
+
+volumes:
+  redis_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  sdui:
+    driver: bridge

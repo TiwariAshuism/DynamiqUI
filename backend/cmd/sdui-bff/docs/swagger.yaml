@@ -1,0 +1,1164 @@
+basePath: /v1
+definitions:
+  handlers.BatchEventRequest:
+    properties:
+      conversions:
+        items:
+          $ref: '#/definitions/handlers.ConversionEvent'
+        type: array
+      exposures:
+        items:
+          $ref: '#/definitions/handlers.ExposureEvent'
+        type: array
+    type: object
+  handlers.ConversionEvent:
+    properties:
+      component_id:
+        type: string
+      content_id:
+        type: string
+      event_name:
+        description: '"hero_play_click", "hero_info_click"'
+        type: string
+      experiment_name:
+        type: string
+      metadata:
+        additionalProperties:
+          type: string
+        type: object
+      occurred_at:
+        type: string
+      platform:
+        type: string
+      received_at:
+        type: string
+      session_id:
+        type: string
+      user_id:
+        type: string
+      variant:
+        type: string
+    type: object
+  handlers.ExposureEvent:
+    properties:
+      app_version:
+        type: string
+      experiment_name:
+        type: string
+      metadata:
+        additionalProperties:
+          type: string
+        type: object
+      occurred_at:
+        description: ISO8601 from client
+        type: string
+      platform:
+        type: string
+      received_at:
+        description: set by server
+        type: string
+      schema_version:
+        type: string
+      session_id:
+        type: string
+      user_id:
+        type: string
+      variant:
+        type: string
+    type: object
+  handlers.PageResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/models.UIComponent'
+        type: array
+      next_page_url:
+        type: string
+      page:
+        type: integer
+      page_size:
+        type: integer
+      total_count:
+        type: integer
+    type: object
+  models.Analytics:
+    properties:
+      component_name:
+        type: string
+      content_id:
+        type: string
+      extra_data:
+        additionalProperties:
+          type: string
+        type: object
+      item_index:
+        type: integer
+      section_index:
+        type: integer
+    type: object
+  models.BadgeTokens:
+    properties:
+      background:
+        type: string
+      font_style:
+        type: string
+      foreground:
+        type: string
+      radius:
+        type: number
+    type: object
+  models.BottomNavConfig:
+    properties:
+      active_color:
+        type: string
+      background:
+        description: Tokens (can override global design_system.colors for navbar)
+        type: string
+      inactive_color:
+        type: string
+      indicator_style:
+        description: '"pill" | "dot" | "underline" | "none"'
+        type: string
+      items:
+        items:
+          $ref: '#/definitions/models.NavItem'
+        type: array
+      label_style:
+        description: typography key
+        type: string
+      show_labels:
+        type: boolean
+    type: object
+  models.ButtonTokens:
+    properties:
+      disabled_alpha:
+        description: "0.38"
+        type: number
+      font_style:
+        description: references typography style key
+        type: string
+      ghost_background:
+        description: Ghost variant
+        type: string
+      ghost_border:
+        type: string
+      ghost_foreground:
+        type: string
+      height:
+        description: Shared
+        type: number
+      padding_h:
+        description: dp
+        type: number
+      primary_background:
+        description: Primary variant
+        type: string
+      primary_border:
+        type: string
+      primary_foreground:
+        type: string
+      radius:
+        description: dp — overrides global radius.button
+        type: number
+      ripple_color:
+        type: string
+      secondary_background:
+        description: Secondary variant
+        type: string
+      secondary_border:
+        type: string
+      secondary_foreground:
+        type: string
+      text_foreground:
+        description: Text variant
+        type: string
+    type: object
+  models.CardTokens:
+    properties:
+      background:
+        type: string
+      border:
+        type: string
+      border_width:
+        type: number
+      elevation:
+        type: number
+      landscape_width:
+        description: Landscape card (16:9, continue watching)
+        type: number
+      padding_h:
+        type: number
+      padding_v:
+        type: number
+      portrait_width:
+        description: Portrait card (2:3 aspect, content thumbnails)
+        type: number
+      radius:
+        type: number
+    type: object
+  models.ChipTokens:
+    properties:
+      background:
+        type: string
+      border:
+        type: string
+      font_style:
+        type: string
+      foreground:
+        type: string
+      padding_h:
+        type: number
+      radius:
+        type: number
+      selected_background:
+        type: string
+      selected_foreground:
+        type: string
+    type: object
+  models.ColorTokens:
+    properties:
+      background:
+        description: Surfaces
+        type: string
+      error:
+        description: Semantic
+        type: string
+      match_score:
+        description: Content-specific
+        type: string
+      navbar_active:
+        type: string
+      navbar_background:
+        description: Navbar
+        type: string
+      navbar_badge:
+        type: string
+      navbar_inactive:
+        type: string
+      on_background:
+        description: '"#E5E5E5"'
+        type: string
+      on_error:
+        type: string
+      on_primary:
+        description: '"#FFFFFF"'
+        type: string
+      on_secondary:
+        type: string
+      on_surface:
+        description: '"#E5E5E5"'
+        type: string
+      on_surface_muted:
+        description: '"#9A9A9A"'
+        type: string
+      overlay:
+        description: hero gradient overlay
+        type: string
+      primary:
+        description: Brand
+        type: string
+      primary_variant:
+        description: '"#B81D24"'
+        type: string
+      progress:
+        description: progress bar fill
+        type: string
+      secondary:
+        type: string
+      secondary_variant:
+        type: string
+      shimmer:
+        description: skeleton loading color
+        type: string
+      success:
+        type: string
+      surface:
+        description: '"#1F1F1F"'
+        type: string
+      surface_alt:
+        description: '"#2D2D2D" — cards, chips'
+        type: string
+      warning:
+        type: string
+    type: object
+  models.ComponentTokens:
+    properties:
+      badge:
+        $ref: '#/definitions/models.BadgeTokens'
+      button:
+        $ref: '#/definitions/models.ButtonTokens'
+      card:
+        $ref: '#/definitions/models.CardTokens'
+      chip:
+        $ref: '#/definitions/models.ChipTokens'
+      divider:
+        $ref: '#/definitions/models.DividerTokens'
+      input:
+        $ref: '#/definitions/models.InputTokens'
+    type: object
+  models.DesignSystem:
+    properties:
+      colors:
+        $ref: '#/definitions/models.ColorTokens'
+      components:
+        $ref: '#/definitions/models.ComponentTokens'
+      elevation:
+        $ref: '#/definitions/models.ElevationTokens'
+      mode:
+        description: '"light" | "dark" | "auto"'
+        type: string
+      radius:
+        $ref: '#/definitions/models.RadiusTokens'
+      spacing:
+        $ref: '#/definitions/models.SpacingTokens'
+      typography:
+        $ref: '#/definitions/models.TypographyTokens'
+      version:
+        description: |-
+          Version allows clients to cache the design system separately from screens.
+          If version matches the cached token set, skip re-applying to MaterialTheme.
+        type: string
+    type: object
+  models.DividerTokens:
+    properties:
+      color:
+        type: string
+      thickness:
+        description: dp
+        type: number
+    type: object
+  models.ElevationTokens:
+    properties:
+      card:
+        description: Component-specific
+        type: number
+      dialog:
+        type: number
+      flat:
+        description: "0"
+        type: number
+      high:
+        description: "8"
+        type: number
+      low:
+        description: "2"
+        type: number
+      mid:
+        description: "4"
+        type: number
+      modal:
+        description: "16"
+        type: number
+      navbar:
+        type: number
+      top_bar:
+        type: number
+    type: object
+  models.InputTokens:
+    properties:
+      background:
+        type: string
+      border_color:
+        type: string
+      focused_border:
+        type: string
+      foreground:
+        type: string
+      placeholder_color:
+        type: string
+      radius:
+        type: number
+    type: object
+  models.NavBadge:
+    properties:
+      text:
+        description: '"NEW" | "3" | "" (dot only)'
+        type: string
+      visible:
+        type: boolean
+    type: object
+  models.NavIcon:
+    properties:
+      type:
+        description: 'One of: vector resource name, URL (SVG/PNG), or material icon
+          name'
+        type: string
+      value:
+        description: '"home" | "https://cdn/icon.svg" | "ic_home"'
+        type: string
+    type: object
+  models.NavItem:
+    properties:
+      action:
+        allOf:
+        - $ref: '#/definitions/models.UIAction'
+        description: Action fired when item is tapped (can be navigate or api_call)
+      active_icon:
+        $ref: '#/definitions/models.NavIcon'
+      badge:
+        $ref: '#/definitions/models.NavBadge'
+      icon:
+        $ref: '#/definitions/models.NavIcon'
+      id:
+        type: string
+      label:
+        type: string
+      route:
+        type: string
+    type: object
+  models.NavbarConfig:
+    properties:
+      bottom_nav:
+        allOf:
+        - $ref: '#/definitions/models.BottomNavConfig'
+        description: Bottom navigation
+      top_bar:
+        allOf:
+        - $ref: '#/definitions/models.TopBarConfig'
+        description: Top app bar
+    type: object
+  models.RadiusTokens:
+    properties:
+      avatar:
+        type: number
+      badge:
+        type: number
+      button:
+        type: number
+      card:
+        description: Component-specific overrides
+        type: number
+      chip:
+        type: number
+      full:
+        description: 999 (pill)
+        type: number
+      lg:
+        description: "12"
+        type: number
+      md:
+        description: "8"
+        type: number
+      none:
+        description: "0"
+        type: number
+      sm:
+        description: "4"
+        type: number
+      xl:
+        description: "16"
+        type: number
+    type: object
+  models.ScreenMetadata:
+    properties:
+      ab_experiment:
+        type: string
+      cache_key:
+        type: string
+      generated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  models.ScreenResponse:
+    properties:
+      metadata:
+        $ref: '#/definitions/models.ScreenMetadata'
+      request_id:
+        type: string
+      schema_version:
+        type: string
+      screen:
+        $ref: '#/definitions/models.UIComponent'
+      screen_id:
+        type: string
+      ttl_seconds:
+        type: integer
+    type: object
+  models.ScreenResponseV2:
+    properties:
+      design_system:
+        $ref: '#/definitions/models.DesignSystem'
+      metadata:
+        $ref: '#/definitions/models.ScreenMetadata'
+      navbar:
+        allOf:
+        - $ref: '#/definitions/models.NavbarConfig'
+        description: Navbar is separate from `screen` — it persists across screen
+          navigations
+      request_id:
+        type: string
+      schema_version:
+        type: string
+      screen:
+        $ref: '#/definitions/models.UIComponent'
+      screen_id:
+        type: string
+      ttl_seconds:
+        type: integer
+    type: object
+  models.SpacingTokens:
+    properties:
+      card_padding_h:
+        description: Content-specific
+        type: number
+      card_padding_v:
+        type: number
+      item_gap:
+        description: gap between carousel items
+        type: number
+      lg:
+        description: "24"
+        type: number
+      md:
+        description: "16"
+        type: number
+      section_header_v:
+        type: number
+      section_padding_h:
+        type: number
+      sm:
+        description: "8"
+        type: number
+      xl:
+        description: "32"
+        type: number
+      xs:
+        description: "4"
+        type: number
+      xxl:
+        description: "48"
+        type: number
+    type: object
+  models.StyleProps:
+    properties:
+      background_color:
+        description: Visual
+        type: string
+      corner_radius:
+        type: integer
+      height:
+        type: string
+      margin_bottom:
+        type: integer
+      margin_top:
+        type: integer
+      padding_bottom:
+        type: integer
+      padding_end:
+        type: integer
+      padding_start:
+        type: integer
+      padding_top:
+        description: Spacing (dp)
+        type: integer
+      width:
+        description: Size
+        type: string
+    type: object
+  models.TextStyleToken:
+    properties:
+      all_caps:
+        type: boolean
+      font_family:
+        description: overrides family for this style
+        type: string
+      font_size:
+        description: sp
+        type: number
+      font_weight:
+        description: 400 | 500 | 600 | 700
+        type: integer
+      letter_spacing:
+        description: sp, can be negative
+        type: number
+      line_height:
+        description: sp, 0 = auto
+        type: number
+    type: object
+  models.TopBarAction:
+    properties:
+      action:
+        $ref: '#/definitions/models.UIAction'
+      badge:
+        $ref: '#/definitions/models.NavBadge'
+      icon:
+        $ref: '#/definitions/models.NavIcon'
+      id:
+        type: string
+      label:
+        description: accessibility
+        type: string
+    type: object
+  models.TopBarConfig:
+    properties:
+      actions:
+        description: Action buttons on the right
+        items:
+          $ref: '#/definitions/models.TopBarAction'
+        type: array
+      background:
+        type: string
+      elevation:
+        type: number
+      show_back:
+        type: boolean
+      title_component:
+        allOf:
+        - $ref: '#/definitions/models.UIComponent'
+        description: Title component — can be text or an image (logo)
+      transparent:
+        description: overlays content
+        type: boolean
+    type: object
+  models.TypographyTokens:
+    properties:
+      font_family_mono:
+        type: string
+      font_family_sans:
+        description: Font families (loaded via Google Fonts or bundled)
+        type: string
+      font_family_serif:
+        type: string
+      styles:
+        additionalProperties:
+          $ref: '#/definitions/models.TextStyleToken'
+        description: Named text styles — map to Compose TextStyle
+        type: object
+    type: object
+  models.UIAction:
+    properties:
+      payload:
+        items:
+          type: integer
+        type: array
+      type:
+        description: navigate|api_call|deep_link|share|dismiss
+        type: string
+    type: object
+  models.UIComponent:
+    properties:
+      action:
+        allOf:
+        - $ref: '#/definitions/models.UIAction'
+        description: Interactivity
+      analytics:
+        allOf:
+        - $ref: '#/definitions/models.Analytics'
+        description: Observability
+      children:
+        items:
+          $ref: '#/definitions/models.UIComponent'
+        type: array
+      fallback:
+        allOf:
+        - $ref: '#/definitions/models.UIComponent'
+        description: Resilience
+      id:
+        type: string
+      props:
+        additionalProperties: true
+        description: component-specific data
+        type: object
+      style:
+        allOf:
+        - $ref: '#/definitions/models.StyleProps'
+        description: Layout & content — use omitempty so unused fields don't bloat
+          JSON
+      type:
+        description: Core identity
+        type: string
+      version:
+        type: integer
+      visibility:
+        $ref: '#/definitions/models.Visibility'
+    type: object
+  models.Visibility:
+    properties:
+      feature_flag:
+        type: string
+      min_version:
+        description: '"5.0.0"'
+        type: string
+      platforms:
+        description: Client-side evaluation rules
+        items:
+          type: string
+        type: array
+      user_tiers:
+        description: free|standard|premium
+        items:
+          type: string
+        type: array
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: |-
+    Server-driven UI backend-for-frontend. JSON screen envelopes for mobile clients.
+    Most /v1 routes require header **X-User-ID** (dev stand-in for auth).
+  title: SDUI BFF API
+  version: "1.0"
+paths:
+  /cinema/detail/{contentId}:
+    get:
+      parameters:
+      - description: Content id
+        in: path
+        name: contentId
+        required: true
+        type: string
+      - description: User identity
+        in: header
+        name: X-User-ID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.ScreenResponseV2'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - UserIDHeader: []
+      summary: Cinema title detail
+      tags:
+      - cinema
+  /cinema/home:
+    get:
+      description: ScreenResponseV2 with design_system, navbar, and screen tree.
+      parameters:
+      - description: User identity
+        in: header
+        name: X-User-ID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.ScreenResponseV2'
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - UserIDHeader: []
+      summary: Cinema home screen
+      tags:
+      - cinema
+  /cinema/library:
+    get:
+      parameters:
+      - description: User identity
+        in: header
+        name: X-User-ID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.ScreenResponseV2'
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - UserIDHeader: []
+      summary: Cinema library screen
+      tags:
+      - cinema
+  /cinema/search:
+    get:
+      parameters:
+      - description: User identity
+        in: header
+        name: X-User-ID
+        required: true
+        type: string
+      - description: Search query
+        in: query
+        name: q
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.ScreenResponseV2'
+      security:
+      - UserIDHeader: []
+      summary: Cinema search
+      tags:
+      - cinema
+  /experiments/events:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: User identity
+        in: header
+        name: X-User-ID
+        required: true
+        type: string
+      - description: Exposures and/or conversions
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.BatchEventRequest'
+      produces:
+      - application/json
+      responses:
+        "202":
+          description: Accepted
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - UserIDHeader: []
+      summary: Batch experiment events
+      tags:
+      - experiments
+  /experiments/exposure:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: User identity
+        in: header
+        name: X-User-ID
+        required: true
+        type: string
+      - description: Exposure payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.ExposureEvent'
+      produces:
+      - application/json
+      responses:
+        "202":
+          description: Accepted
+          schema:
+            additionalProperties:
+              type: boolean
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - UserIDHeader: []
+      summary: Record one exposure
+      tags:
+      - experiments
+  /experiments/results/{experimentName}:
+    get:
+      parameters:
+      - description: Experiment name
+        in: path
+        name: experimentName
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - UserIDHeader: []
+      summary: Experiment results (demo)
+      tags:
+      - experiments
+  /recommendations/{rowId}:
+    get:
+      parameters:
+      - description: Row id
+        in: path
+        name: rowId
+        required: true
+        type: string
+      - description: User identity
+        in: header
+        name: X-User-ID
+        required: true
+        type: string
+      - default: 1
+        description: Page
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.PageResponse'
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - UserIDHeader: []
+      summary: Paginated recommendation row
+      tags:
+      - lists
+  /screen/browse:
+    get:
+      parameters:
+      - description: User identity
+        in: header
+        name: X-User-ID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.ScreenResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - UserIDHeader: []
+      summary: Browse / explore SDUI screen
+      tags:
+      - screen
+  /screen/detail/{contentId}:
+    get:
+      parameters:
+      - description: Content id
+        in: path
+        name: contentId
+        required: true
+        type: string
+      - description: User identity
+        in: header
+        name: X-User-ID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - UserIDHeader: []
+      summary: Detail screen (stub)
+      tags:
+      - screen
+  /screen/home:
+    get:
+      description: Full home feed as ScreenResponse (schema_version, screen tree).
+      parameters:
+      - description: User identity
+        in: header
+        name: X-User-ID
+        required: true
+        type: string
+      - description: e.g. android
+        in: header
+        name: X-Platform
+        type: string
+      - default: phone
+        description: phone, tv, tablet
+        in: query
+        name: device_type
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.ScreenResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - UserIDHeader: []
+      summary: Home SDUI screen
+      tags:
+      - screen
+  /screen/library:
+    get:
+      parameters:
+      - description: User identity
+        in: header
+        name: X-User-ID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.ScreenResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - UserIDHeader: []
+      summary: Library SDUI screen
+      tags:
+      - screen
+  /screen/updates:
+    get:
+      description: '`text/event-stream` — long-lived connection; not viewable as JSON
+        in Swagger "Try it out".'
+      parameters:
+      - description: User identity
+        in: header
+        name: X-User-ID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: SSE stream
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - UserIDHeader: []
+      summary: SSE screen updates
+      tags:
+      - realtime
+  /trending:
+    get:
+      parameters:
+      - default: 1
+        description: Page
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.PageResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - UserIDHeader: []
+      summary: Trending items page
+      tags:
+      - lists
+securityDefinitions:
+  UserIDHeader:
+    in: header
+    name: X-User-ID
+    type: apiKey
+swagger: "2.0"
+tags:
+- description: Classic SDUI screens (ScreenResponse)
+  name: screen
+- description: 'Cinema flows (ScreenResponseV2: design_system + navbar + screen)'
+  name: cinema
+- description: Paginated rows for carousels
+  name: lists
+- description: A/B experiment reporting
+  name: experiments
+- description: Server-Sent Events
+  name: realtime

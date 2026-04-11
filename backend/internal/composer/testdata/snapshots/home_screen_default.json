@@ -1,0 +1,192 @@
+{
+  "schema_version": "2.1.0",
+  "request_id": "req_SNAPSHOT",
+  "screen_id": "home",
+  "ttl_seconds": 300,
+  "metadata": {
+    "user_id": "user_test",
+    "ab_experiment": "control",
+    "generated_at": "2024-01-01T00:00:00Z",
+    "cache_key": "home:SNAPSHOT:control"
+  },
+  "screen": {
+    "type": "container",
+    "id": "home_screen",
+    "version": 1,
+    "children": [
+      {
+        "type": "banner",
+        "id": "hero_banner",
+        "version": 1,
+        "style": {
+          "height": "700dp"
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "hero_badge",
+            "version": 1,
+            "content": "TRENDING NOW",
+            "text_style": "hero_badge"
+          },
+          {
+            "type": "text",
+            "id": "hero_title_line1",
+            "version": 1,
+            "content": "TEST",
+            "text_style": "hero_display"
+          },
+          {
+            "type": "text",
+            "id": "hero_title_line2",
+            "version": 1,
+            "content": "MOVIE",
+            "text_style": "hero_accent",
+            "color": "#E50914"
+          },
+          {
+            "type": "text",
+            "id": "hero_synopsis",
+            "version": 1,
+            "content": "In a world where memories are traded like currency, one rogue agent must overwrite the system before his own history is deleted.",
+            "text_style": "hero_synopsis",
+            "max_width_dp": 280
+          },
+          {
+            "type": "row",
+            "id": "hero_cta_row",
+            "version": 1,
+            "children": [
+              {
+                "type": "button",
+                "id": "hero_watch",
+                "version": 1,
+                "action": {
+                  "type": "navigate",
+                  "payload": {
+                    "route": "/player/c1",
+                    "transition": "slide"
+                  }
+                },
+                "label": "WATCH NOW",
+                "variant": "primary",
+                "icon": "play_arrow",
+                "flex_weight": 1,
+                "shape": "pill"
+              },
+              {
+                "type": "button",
+                "id": "hero_add",
+                "version": 1,
+                "action": {
+                  "type": "navigate",
+                  "payload": {
+                    "route": "/detail/c1",
+                    "transition": "slide"
+                  }
+                },
+                "variant": "icon_outline",
+                "icon": "add",
+                "shape": "circle"
+              }
+            ]
+          }
+        ],
+        "analytics": {
+          "component_name": "hero_banner",
+          "content_id": "c1"
+        },
+        "content_desc": "Test Movie backdrop",
+        "gradient_type": "bottom_fade",
+        "height_dp": 700,
+        "gradient_start_y_px": 300,
+        "overlay_padding_h_dp": 24,
+        "overlay_padding_bottom_dp": 24
+      },
+      {
+        "type": "section",
+        "id": "section_trending",
+        "version": 1,
+        "children": [
+          {
+            "type": "horizontal_carousel",
+            "id": "section_trending_list",
+            "version": 1,
+            "children": [
+              {
+                "type": "card",
+                "id": "trending_card_c1",
+                "version": 1,
+                "children": [
+                  {
+                    "type": "image",
+                    "id": "trending_card_c1_img",
+                    "version": 1,
+                    "content_desc": "Test Movie",
+                    "aspect_ratio": 0.666,
+                    "placeholder": "shimmer",
+                    "fade_in": true
+                  },
+                  {
+                    "type": "text",
+                    "id": "trending_card_c1_title",
+                    "version": 1,
+                    "content": "Test Movie",
+                    "text_style": "caption"
+                  }
+                ],
+                "action": {
+                  "type": "navigate",
+                  "payload": {
+                    "route": "/detail/c1",
+                    "transition": "slide"
+                  }
+                },
+                "analytics": {
+                  "component_name": "content_card",
+                  "content_id": "c1",
+                  "section_index": 2
+                },
+                "fallback": {
+                  "type": "spacer",
+                  "id": "trending_card_c1_fallback",
+                  "version": 1,
+                  "height_dp": 180
+                },
+                "corner_radius_dp": 8,
+                "content_type": "portrait"
+              }
+            ],
+            "item_spacing_dp": 16,
+            "content_padding_dp": 24
+          }
+        ],
+        "title": "Trending Now",
+        "see_all_label": "See All",
+        "see_all_action": {
+          "type": "navigate",
+          "payload": {
+            "route": "/trending"
+          }
+        }
+      }
+    ],
+    "layout": "vertical"
+  },
+  "theme": {
+    "background": "#131313",
+    "primary": "#E50914",
+    "on_primary": "#FFFFFF",
+    "primary_container": "#E50914",
+    "on_primary_container": "#FFFFFF",
+    "surface": "#131313",
+    "on_surface": "#E2E2E2",
+    "surface_variant": "#353535",
+    "on_surface_variant": "#A3A3A3",
+    "outline_variant": "#404040",
+    "surface_container_lowest": "#0D0D0D",
+    "surface_container_low": "#1B1B1B",
+    "surface_container_high": "#2A2A2A",
+    "surface_container_highest": "#3A3A3A"
+  }
+}
