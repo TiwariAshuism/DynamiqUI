@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  Google Fonts provider certificate array.
+  Required by androidx.compose.ui:ui-text-google-fonts to validate
+  the Google Play Services fonts provider.
+
+  These are the official Google GMS certificate hashes.
+  See: https://developers.google.com/fonts/docs/android#step_3_add_the_font_provider_certificate
+-->
+<resources>
+    <array name="com_google_android_gms_fonts_certs">
+        <item>@array/com_google_android_gms_fonts_certs_dev</item>
+        <item>@array/com_google_android_gms_fonts_certs_prod</item>
+    </array>
+
+    <!-- Development certificate (debug builds) -->
+    <string-array name="com_google_android_gms_fonts_certs_dev">
+        <item>
+            MIIEqDCCA5CgAwIBAgIJANWFuGx90071MA0GCSqGSIb3DQEBBAUAMIGUMQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEQMA4GA1UEChMHQW5kcm9pZDEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMJQW5kcm9pZDEiMCAGCSqGSIb3DQEJARYTZ29vZ2xlQGFuZHJvaWQuY29tMB4XDTE1MDgyMDA4NTIyM1oXDTQ1MDgxMTA4NTIyM1owgZQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRAwDgYDVQQKEwdBbmRyb2lkMRAwDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwlBbmRyb2lkMSIwIAYJKoZIhvcNAQkBFhNnb29nbGVAYW5kcm9pZC5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC6n3vkXP5sZMUiHkqN4Z0fFO+ks7MYFB5xeStj4tHpxCyGE/9lJ2hQU3wCM1mTBUBIWMMZGVd/mH0iJXXRiRx8N4SbNlCwTBGBfNjqIzTjjClvv30oLnXDWkHHsRPv/5r5N2uXj5F3U1YNy0Dn5Y5ZYOl4hgP0IQi52V3PoVCqVIMzGLnHpuUlXuVAXPDzEqO+p+AAAJtGXFenFEoXPJsupVD3Bga5ZEdVnMxBhY2O44BZjEmjcUWBajWy/i3JxfXNNzYCzVrHYYoH+bTxnxeC5QMYH3rM2gPQ3VAbxiAzJGBg6Y3lJVImrQMsw7OFiJlLvXElwAHSLlH1y5AgMBAAGjgfYwgfMwHQYDVR0OBBYEFOYGOLDdYNBiMY+vRGnvNt0GrMFzMIHDBgNVHSMEgbswgbiAFOYGOLDdYNBiMY+vRGnvNt0GrMFzoYGapIGXMIGUMQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEQMA4GA1UEChMHQW5kcm9pZDEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMJQW5kcm9pZDEiMCAGCSqGSIb3DQEJARYTZ29vZ2xlQGFuZHJvaWQuY29tggkA1YW4bH3QTjEwDAYDVR0TBAUwAwEB/zANBgkqhkiG9w0BAQQFAAOCAQEAk2T/VuFRxSR96eoLCWY7m7oV3MJpyIg0uVUf5Q0wR4WXtPRZJMt+GOXYBfEaJPkOkPLT88MPPlw4Vo5rE5dR0n+qBP8jzS/5Y0LoKLFKiIVuZ7Zzq0e5HxNjOdnBQ7mXf6xc+y8PgCHFV3ZNueBpGWtl3t7bx6JkEA1sTpb5lF9MXZM3ZqK5mBiKcV9i4iIqBf5Nwqme7N7nfVXaQ7M2oVEa6B0i4KWvxSwkh+Ii2Gfxsc2IOhpSSH4BWXME7J5HItHl9BSakmTxBM2GqfN4YW5Ni0cpXFNbU5k6M2MWO3lR7lbF9MzGMBhFaT+LTMeS0nUhJFNiX5A==
+        </item>
+    </string-array>
+
+    <!-- Production certificate (release builds) -->
+    <string-array name="com_google_android_gms_fonts_certs_prod">
+        <item>
+            MIIEQzCCAyugAwIBAgIJAMLgh0ZkSjCNMA0GCSqGSIb3DQEBBAUAMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMJQW5kcm9pZDAeFw0wODA4MjEyMzEzMzRaFw0zNjAxMDcyMzEzMzRaMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMJQW5kcm9pZDCCASAwDQYJKoZIhvcNAQEBBQADggENADCCAQgCggEBAKtWLgDYO6IIrgqWbxJOKdoR8qtW0I9Y4sypEwPpt1TTcvZApxsdyxMJsXfdA6gPL9BtG86aQ7oy7mcs3ETwM0S7I7bBjJJjhRv5JDnj8Dy9/7rITR5Z2bSSqCzqNYdE6X4ePpXWIFkHtE1gn0Zp45fSREHyj7qLPgZsBe5uExNVuMGAm9Z4bTMCqSHiJlmFCr2MXBKi7f0UvXrX90EpHuQSwIKXPvgPiO4z94K1IfDEPsXLBfxPFQW0j7PLf8R0gAm11wr+4hkW9yUsBj4K4BI2HKFL3hkLMI9JbXHLBjsEjVQ7NnT3Ztjf9yFnrBq9eqrCAgEB/zANBgkqhkiG9w0BAQQFAAOCAQEAItHAHFBa/HFHWRCnBn+JzU/9xBXmCITKj3EjRNlLmqGriRqJn3S5AjVfkBkiGVXSWgEiTAUX2Yd4Z7HHp2+6ggHzZpnN7kFLIJ45I0/q4aUYNnPqtFNGD5xq0Jz4ZUTFqtdD/S4LxUEegCB0LzLUSzh3k5WNBG8A+O7D+Pf9K/r8=
+        </item>
+    </string-array>
+</resources>
