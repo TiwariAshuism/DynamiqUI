@@ -49,6 +49,14 @@ func (m *mockContentService) GetContinueWatching(_ context.Context, _ string) ([
 	return m.continueWatch, nil
 }
 
+func (m *mockContentService) GetBrowseCatalog(_ context.Context) ([]models.RecommendationRow, error) {
+	return nil, nil
+}
+
+func (m *mockContentService) GetLibraryRows(_ context.Context, _ string) ([]models.RecommendationRow, error) {
+	return nil, nil
+}
+
 type mockRecommendationService struct {
 	rows []models.RecommendationRow
 	err  error

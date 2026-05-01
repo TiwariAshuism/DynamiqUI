@@ -169,7 +169,8 @@ func CinemaDesignSystem() models.DesignSystem {
 // CinemaNavbar builds navbar for home screen
 func CinemaNavbar(activeRoute string) *models.NavbarConfig {
 	makeAction := func(route string) *models.UIAction {
-		payload, _ := json.Marshal(models.NavigatePayload{Route: route, Transition: models.NavTransitionNone})
+		// Deep link standardized: all routes go through /resolve
+		payload, _ := json.Marshal(models.NavigatePayload{Route: "/resolve" + route, Transition: models.NavTransitionNone})
 		return &models.UIAction{Type: "navigate", Payload: payload}
 	}
 

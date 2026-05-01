@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strings"
 	"log/slog"
 	"sync"
 	"time"
@@ -25,6 +26,7 @@ type ScreenRequest struct {
 	AppVersion string
 	Locale     string
 	DeviceType string // phone|tablet
+	Params     map[string]string
 }
 
 // ─────────────────────────────────────────────
@@ -436,9 +438,14 @@ func sectionComponent(id, title string, children []models.UIComponent, seeAll *m
 // ─────────────────────────────────────────────
 
 func navigateAction(route string) *models.UIAction {
+	// Standardize to deep links via /resolve
+	standardizedRoute := route
+	if !strings.HasPrefix(route, "/resolve") && strings.HasPrefix(route, "/") {
+		standardizedRoute = "/resolve" + route
+	}
 	return &models.UIAction{
 		Type:    "navigate",
-		Payload: marshalPayload(models.NavigatePayload{Route: route, Transition: models.NavTransitionNone}),
+		Payload: marshalPayload(models.NavigatePayload{Route: standardizedRoute, Transition: models.NavTransitionNone}),
 	}
 }
 

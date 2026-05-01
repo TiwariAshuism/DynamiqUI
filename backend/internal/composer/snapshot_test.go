@@ -170,9 +170,22 @@ func collectTypes(root models.UIComponent) map[string]int {
 	counts := map[string]int{}
 	var walk func(models.UIComponent)
 	walk = func(c models.UIComponent) {
+		if c.Type == "" {
+			return
+		}
 		counts[c.Type]++
 		for _, child := range c.Children {
 			walk(child)
+		}
+		// Also look into props for nested components (e.g. banner overlay)
+		for _, v := range c.Props {
+			if comp, ok := v.(models.UIComponent); ok {
+				walk(comp)
+			} else if comps, ok := v.([]models.UIComponent); ok {
+				for _, comp := range comps {
+					walk(comp)
+				}
+			}
 		}
 	}
 	walk(root)
