@@ -46,6 +46,7 @@ import (
 	"sdui-bff/internal/admin"
 	"sdui-bff/internal/cache"
 	"sdui-bff/internal/featureflags"
+	"sdui-bff/internal/composer"
 	"sdui-bff/internal/handlers"
 	"sdui-bff/internal/middleware"
 	"sdui-bff/internal/observability"
@@ -89,7 +90,6 @@ func main() {
 	listHandler := handlers.NewListHandler(contentSvc, recSvc)
 	experimentHandler := handlers.NewExperimentHandler()
 	adminHandler := admin.NewHandler(flagSvc, screenCache, userSvc, contentSvc, recSvc)
-	cinemaHandler := handlers.NewCinemaScreenHandler()
 
 	if env("GIN_MODE", "release") == "release" {
 		gin.SetMode(gin.ReleaseMode)
@@ -125,12 +125,38 @@ func main() {
 	v1.POST("/experiments/exposure", experimentHandler.RecordExposure)
 	v1.GET("/experiments/results/:experimentName", experimentHandler.GetResults)
 
-	// Cinema screens — design-system + navbar + screen in one response
-	cinema := v1.Group("/cinema")
-	cinema.GET("/home", cinemaHandler.GetCinemaHome)
-	cinema.GET("/library", cinemaHandler.GetCinemaLibrary)
-	cinema.GET("/search", cinemaHandler.GetCinemaSearch)
-	cinema.GET("/detail/:contentId", cinemaHandler.GetCinemaDetail)
+	// Unified Screen Resolver (OOPS Based)
+	registry := composer.NewRegistry()
+	registry.Register("home", &composer.HomeComposer{BaseComposer: composer.BaseComposer{ScreenID: "home"}})
+	registry.Register("auth/splash", &composer.SplashComposer{BaseComposer: composer.BaseComposer{ScreenID: "splash"}})
+	registry.Register("auth/onboarding", &composer.OnboardingComposer{BaseComposer: composer.BaseComposer{ScreenID: "onboarding"}})
+	registry.Register("auth/login", &composer.LoginComposer{BaseComposer: composer.BaseComposer{ScreenID: "login"}})
+	registry.Register("auth/signup", &composer.SignupComposer{BaseComposer: composer.BaseComposer{ScreenID: "signup"}})
+	registry.Register("auth/forgot-password", &composer.ForgotPasswordComposer{BaseComposer: composer.BaseComposer{ScreenID: "forgot_password"}})
+	registry.Register("search", &composer.SearchComposer{BaseComposer: composer.BaseComposer{ScreenID: "search"}})
+	registry.Register("hot", &composer.HotComposer{BaseComposer: composer.BaseComposer{ScreenID: "hot"}})
+	registry.Register("library", &composer.LibraryComposer{BaseComposer: composer.BaseComposer{ScreenID: "library"}})
+	registry.Register("downloads", &composer.DownloadsComposer{BaseComposer: composer.BaseComposer{ScreenID: "downloads"}})
+	registry.Register("watchlist", &composer.WatchlistComposer{BaseComposer: composer.BaseComposer{ScreenID: "watchlist"}})
+	registry.Register("profiles", &composer.ProfileSelectionComposer{BaseComposer: composer.BaseComposer{ScreenID: "profiles"}})
+	registry.Register("detail", &composer.DetailComposerV2{BaseComposer: composer.BaseComposer{ScreenID: "detail"}})
+	registry.Register("player", &composer.PlayerComposer{BaseComposer: composer.BaseComposer{ScreenID: "player"}})
+	registry.Register("episodes", &composer.EpisodesComposer{BaseComposer: composer.BaseComposer{ScreenID: "episodes"}})
+	registry.Register("trailer", &composer.TrailerComposer{BaseComposer: composer.BaseComposer{ScreenID: "trailer"}})
+	registry.Register("profile", &composer.ProfileComposer{BaseComposer: composer.BaseComposer{ScreenID: "profile"}})
+	registry.Register("settings/account", &composer.AccountSettingsComposer{BaseComposer: composer.BaseComposer{ScreenID: "account_settings"}})
+	registry.Register("settings/app", &composer.AppSettingsComposer{BaseComposer: composer.BaseComposer{ScreenID: "app_settings"}})
+	registry.Register("settings/subscription", &composer.SubscriptionComposer{BaseComposer: composer.BaseComposer{ScreenID: "subscription"}})
+	registry.Register("genre", &composer.GenreComposer{BaseComposer: composer.BaseComposer{ScreenID: "genre"}})
+	registry.Register("filter", &composer.FilterComposer{BaseComposer: composer.BaseComposer{ScreenID: "filter"}})
+	registry.Register("utility/error", &composer.ErrorComposer{BaseComposer: composer.BaseComposer{ScreenID: "error"}})
+	registry.Register("utility/loading", &composer.LoadingComposer{BaseComposer: composer.BaseComposer{ScreenID: "loading"}})
+	registry.Register("utility/empty", &composer.EmptyComposer{BaseComposer: composer.BaseComposer{ScreenID: "empty"}})
+
+	resolverHandler := handlers.NewScreenResolverHandler(registry)
+	v1.GET("/resolve/*path", resolverHandler.Resolve)
+
+	// Keep old cinema for compatibility if needed, or remove
 
 	// SSE real-time updates
 	sseHandler := handlers.NewSSEHandler()

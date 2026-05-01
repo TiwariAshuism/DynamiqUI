@@ -76,12 +76,6 @@ func TestBuildFallbackScreen_ErrorBannerHasRetryButton(t *testing.T) {
 func TestBuildFallbackScreen_AllCardsHaveActions(t *testing.T) {
 	resp := fallback.BuildFallbackScreen("test_user", "req_test")
 
-	var walkCards func(comp fallback_models.UIComponent)
-	walkCards = func(comp interface{}) {
-		// Type-erase check — walk the JSON representation
-	}
-	_ = walkCards
-
 	// Serialize and check all cards have navigate actions
 	data, _ := json.Marshal(resp)
 	str := string(data)
